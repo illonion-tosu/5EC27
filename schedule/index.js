@@ -441,14 +441,19 @@ async function loadScheduleList(resetSavedScores = false) {
 $comingUpMatch.on("click", event => changeScoreFromEvent(event, 1))
 
 /**
- * Selects the clicked match and updates its score when needed
+ * Selects a match with Ctrl-click, or updates its score with a regular click
  * @param {MouseEvent} event
  */
 function handleMatchListClick(event) {
   const $row = $(event.target).closest(".schedule-match-row")
   if (!$row.length || !$.contains(event.currentTarget, $row[0])) return
 
-  selectMatch($row.data("matchKey"))
+  if (event.ctrlKey) {
+    selectMatch($row.data("matchKey"))
+    event.preventDefault()
+    return
+  }
+
   changeScoreFromEvent(event, 1)
 }
 
@@ -458,6 +463,13 @@ $upcomingMatches.on("click", handleMatchListClick)
 const scoreContainers = [$comingUpMatch, $recentMatches, $upcomingMatches]
 scoreContainers.forEach($container => {
   $container.on("contextmenu", event => {
+    const $row = $(event.target).closest(".schedule-match-row")
+    if (event.ctrlKey && $row.length && $.contains(event.currentTarget, $row[0])) {
+      selectMatch($row.data("matchKey"))
+      event.preventDefault()
+      return
+    }
+
     if (changeScoreFromEvent(event, -1)) {
       event.preventDefault()
     }
