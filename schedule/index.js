@@ -1,4 +1,5 @@
 import { loadTeams, findTeam } from "../_shared/core/data.js"
+import { getCookie, getFlagPath } from "../_shared/core/utils.js"
 
 await loadTeams()
 
@@ -169,7 +170,7 @@ function createMatchRow(match) {
     $box.addClass(`match-box ${team.side}${isWinner ? " win" : ""}`)
     $flag.addClass("match-flag")
       .css("background-image", team.flag
-        ? `url("https://osuflags.omkserver.nl/${encodeURIComponent(team.flag)}-1000.png")`
+        ? `url("${getFlagPath(team.flag)}")`
         : "none")
       .attr("aria-label", team.flag ? `${team.flag} flag` : "")
     $name.addClass(`match-team${isWinner ? " win" : ""}`).text(getTeamLabel(team.name, team.flag))
@@ -269,7 +270,7 @@ function displayMatch(match) {
     const $score = $box.find(".match-score")
 
     $flag.css("background-image", team.flag
-      ? `url("https://osuflags.omkserver.nl/${encodeURIComponent(team.flag)}-1000.png")`
+      ? `url("${getFlagPath(team.flag)}")`
       : "none")
     $flag.attr("aria-label", team.flag ? `${team.flag} flag` : "")
     $team.text(getTeamLabel(team.name, team.flag))
