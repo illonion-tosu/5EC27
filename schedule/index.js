@@ -322,11 +322,7 @@ function changeScore(matchKey, side, amount) {
 
   const scores = getMatchScores(match)
   const winningScore = getWinningScore(match)
-  if (
-    amount > 0 &&
-    winningScore !== null &&
-    (scores.red >= winningScore || scores.blue >= winningScore)
-  ) {
+  if (amount > 0 && winningScore !== null && scores[side] >= winningScore) {
     return
   }
 
