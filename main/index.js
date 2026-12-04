@@ -1,5 +1,5 @@
 import { loadBeatmaps, findBeatmap, loadTeams, findTeam } from "../_shared/core/data.js"
-import { getModDetails, setLengthDisplay } from "../_shared/core/utils.js"
+import { getCookie, getModDetails, setLengthDisplay, getFlagPath } from "../_shared/core/utils.js"
 import { createTosuWsSocket } from "../_shared/core/websocket.js"
 import { renderStars, toggleStarContainers } from "../_shared/core/stars.js"
 
@@ -25,7 +25,7 @@ function setTeamDetails(teamName, side) {
     if (!currentTeam) return null
 
     $(`#team-seed-${side}`).text(`#${currentTeam.seed}`)
-    $(`#team-flag-${side}`).attr("src", `https://osuflags.omkserver.nl/${currentTeam.ISO3166Alpha2}-1000.png`)
+    $(`#team-flag-${side}`).attr("src", getFlagPath(currentTeam.ISO3166Alpha2))
     $(`#team-name-${side}`).text(teamName)
     return teamName
 }
@@ -249,9 +249,25 @@ $(socket).on("message", event => {
     updateScoreBar(scores.left, scores.right)
 })
 
+// Now playing team
+const $nowPlayingTopRightVectorEl = $("#now-playing-top-right-vector")
+let currentNowPlayingTeam
+
+// Star container
 const $teamStarContainerLeft = $("#team-star-container-left")
 const $teamStarContainerRight = $("#team-star-container-right")
 setInterval(() => {
     renderStars($teamStarContainerLeft, $teamStarContainerRight)
     toggleStarContainers($teamStarContainerLeft, $teamStarContainerRight)
+
+    // Setting now playing team
+    if (currentNowPlayingTeam !== getCookie("currentNowPlayingTeam") || !currentNowPlayingTeam) {
+        currentNowPlayingTeam = getCookie("currentNowPlayingTeam")
+        const vector = currentNowPlayingTeam && currentNowPlayingTeam !== "none"
+            ? `${currentNowPlayingTeam}-top-right-vector.png`
+            : "top-right-vector.png"
+
+        $nowPlayingTopRightVectorEl.attr("src", `static/vectors/${vector}`)
+        console.log($nowPlayingTopRightVectorEl);
+    }
 }, 200)
