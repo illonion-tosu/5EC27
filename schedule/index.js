@@ -1,6 +1,6 @@
 import { loadTeams, findTeam } from "../_shared/core/data.js"
 
-await loadTeams()
+loadTeams()
 
 // Constants
 const REFRESH_INTERVAL = 60 * 1000

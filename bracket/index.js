@@ -1,7 +1,7 @@
 import { loadTeams, findTeam } from "../_shared/core/data.js"
 import { getCookie } from "../_shared/core/utils.js"
 
-await loadTeams()
+loadTeams()
 
 // The outgoing bracket fades out, then the incoming one fades in. Total transition = FADE_OUT_MS + FADE_IN_MS
 const FADE_OUT_MS = 500
