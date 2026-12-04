@@ -1,5 +1,5 @@
 import { loadTeams, findTeam } from "../_shared/core/data.js"
-import { getCookie, getFlagPath } from "../_shared/core/utils.js"
+import { getFlagPath } from "../_shared/core/utils.js"
 
 loadTeams()
 
