@@ -17,6 +17,7 @@
     />
 
     <script src="../_shared/deps/jquery-4.0.0.min.js"></script>
+    <script src="../_shared/deps/reconnecting-websocket.min.js"></script>
   </head>
   <body>
     <video autoplay loop muted class="background-video">
@@ -34,19 +35,19 @@
           <div class="team-info">
             <img
               class="team-flag"
-              id="team-flag"
+              id="team-flag-red"
               src="../_shared/assets/flags/ES.png"
             />
             <div class="team-name" id="team-name-red">Russian Federation B</div>
             <div class="player-names">
-              <div class="player-name" id="player-name-1">AAAAAAAAAAAAAAA</div>
-              <div class="player-name" id="player-name-3">Player 3</div>
-              <div class="player-name" id="player-name-5">Player 5</div>
-              <div class="player-name" id="player-name-7">Player 7</div>
-              <div class="player-name" id="player-name-2">Player 2</div>
-              <div class="player-name" id="player-name-4">Player 4</div>
-              <div class="player-name" id="player-name-6">Player 6</div>
-              <div class="player-name" id="player-name-8">Player 8</div>
+              <div class="player-name" data-player="1">AAAAAAAAAAAAAAA</div>
+              <div class="player-name" data-player="3">Player 2</div>
+              <div class="player-name" data-player="5">Player 3</div>
+              <div class="player-name" data-player="7">Player 4</div>
+              <div class="player-name" data-player="2">Player 5</div>
+              <div class="player-name" data-player="4">Player 6</div>
+              <div class="player-name" data-player="6">Player 7</div>
+              <div class="player-name" data-player="8">Player 8</div>
             </div>
           </div>
         </div>
@@ -57,19 +58,19 @@
           <div class="team-info">
             <img
               class="team-flag"
-              id="team-flag"
+              id="team-flag-blue"
               src="../_shared/assets/flags/ES.png"
             />
             <div class="team-name" id="team-name-blue">France B</div>
             <div class="player-names">
-              <div class="player-name" id="player-name-1">AAAAAAAAAAAAAAA</div>
-              <div class="player-name" id="player-name-3">Player 3</div>
-              <div class="player-name" id="player-name-5">Player 5</div>
-              <div class="player-name" id="player-name-7">Player 7</div>
-              <div class="player-name" id="player-name-2">Player 2</div>
-              <div class="player-name" id="player-name-4">Player 4</div>
-              <div class="player-name" id="player-name-6">Player 6</div>
-              <div class="player-name" id="player-name-8">Player 8</div>
+              <div class="player-name" data-player="1">AAAAAAAAAAAAAAA</div>
+              <div class="player-name" data-player="3">Player 2</div>
+              <div class="player-name" data-player="5">Player 3</div>
+              <div class="player-name" data-player="7">Player 4</div>
+              <div class="player-name" data-player="2">Player 5</div>
+              <div class="player-name" data-player="4">Player 6</div>
+              <div class="player-name" data-player="6">Player 7</div>
+              <div class="player-name" data-player="8">Player 8</div>
             </div>
           </div>
           <div class="team-seed-box">
