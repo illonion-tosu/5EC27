@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matchup</title>
+
+    <link rel="stylesheet" href="../_shared/css/common.css" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300..700;1,300..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="../_shared/deps/jquery-4.0.0.min.js"></script>
+  </head>
+  <body>
+    <video autoplay loop muted class="background-video">
+      <source src="static/Teamintro.mp4" />
+    </video>
+
+    <div class="overlay">
+      <div class="round-name" id="round-name">Round of 32</div>
+      <img class="logo" src="static/logo.png" />
+      <div class="team-data">
+        <div class="team-red">
+          <div class="team-seed-box">
+            Seed <span class="team-seed" id="team-seed-red">#12</span>
+          </div>
+          <div class="team-info">
+            <img
+              class="team-flag"
+              id="team-flag"
+              src="../_shared/assets/flags/ES.png"
+            />
+            <div class="team-name" id="team-name-red">Russian Federation B</div>
+            <div class="player-names">
+              <div class="player-name" id="player-name-1">AAAAAAAAAAAAAAA</div>
+              <div class="player-name" id="player-name-3">Player 3</div>
+              <div class="player-name" id="player-name-5">Player 5</div>
+              <div class="player-name" id="player-name-7">Player 7</div>
+              <div class="player-name" id="player-name-2">Player 2</div>
+              <div class="player-name" id="player-name-4">Player 4</div>
+              <div class="player-name" id="player-name-6">Player 6</div>
+              <div class="player-name" id="player-name-8">Player 8</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-vs"></div>
+
+        <div class="team-blue">
+          <div class="team-info">
+            <img
+              class="team-flag"
+              id="team-flag"
+              src="../_shared/assets/flags/ES.png"
+            />
+            <div class="team-name" id="team-name-blue">France B</div>
+            <div class="player-names">
+              <div class="player-name" id="player-name-1">AAAAAAAAAAAAAAA</div>
+              <div class="player-name" id="player-name-3">Player 3</div>
+              <div class="player-name" id="player-name-5">Player 5</div>
+              <div class="player-name" id="player-name-7">Player 7</div>
+              <div class="player-name" id="player-name-2">Player 2</div>
+              <div class="player-name" id="player-name-4">Player 4</div>
+              <div class="player-name" id="player-name-6">Player 6</div>
+              <div class="player-name" id="player-name-8">Player 8</div>
+            </div>
+          </div>
+          <div class="team-seed-box">
+            Seed <span class="team-seed" id="team-seed-blue">#12</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sponsors -->
+      <div class="sponsors">
+        <img
+          class="acrid-sponsor"
+          src="../_shared/assets/sponsors/Acrid Covers Logo Beige.png"
+        />
+        <img
+          class="kagami-sponsor"
+          src="../_shared/assets/sponsors/Kagami Studio Logo Beige.png"
+        />
+        <img
+          class="sliderpals-sponsor"
+          src="../_shared/assets/sponsors/SliderPals Logo Beige.png"
+        />
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <!-- <div class="sidebar">
+      <section class="sidebar-section">
+        <h1>Schedule</h1>
+        <div class="sidebar-button-container">
+          <button class="update-button" id="refresh-schedule">UPDATE</button>
+        </div>
+      </section>
+      <section class="hints">
+        <p>
+          Select a match:<br />
+          Hold Ctrl and click anywhere on a match in Recent or Upcoming Matches
+          to show it in Coming up next.
+        </p>
+        <p>
+          Add a point:<br />
+          Left-click a team's score in the match lists or Coming up next.
+        </p>
+        <p>
+          Remove a point:<br />
+          Right-click a team's score.
+        </p>
+        <p>
+          Update:<br />
+          Reloads the schedule and resets manually changed scores.
+        </p>
+      </section>
+    </div> -->
+
+    <script src="index.js" type="module"></script>
+    <script src="../_shared/core/sponsors.js"></script>
+  </body>
+</html>
