@@ -34,8 +34,9 @@
   gap: 29px;
 }
 
+/* Team Seed */
 .team-seed-box {
-  font-size: 48px;
+  font-size: 3rem;
   color: var(--light-red);
   text-align: center;
   display: flex;
@@ -43,7 +44,7 @@
 }
 
 .team-seed {
-  font-size: 96px;
+  font-size: 6rem;
   color: var(--delicate-gold);
 }
 
@@ -75,6 +76,7 @@
   align-content: center;
 }
 
+/* Shared height keeps both team panels aligned when either name wraps */
 .team-data.has-multiline-team-name .team-name {
   min-height: 2.1em;
 }
@@ -89,7 +91,7 @@
 
 /* Player Name */
 .player-name {
-  font-size: 40px;
+  font-size: 2.5rem;
   color: var(--delicate-gold);
   max-width: 250px;
   white-space: nowrap;
@@ -98,6 +100,7 @@
   text-align: center;
 }
 
+/* Versus Graphic */
 .team-vs {
   background-image: url("static/vs.svg");
   background-repeat: no-repeat;
