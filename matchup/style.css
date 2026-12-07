@@ -1,0 +1,132 @@
+/* Round Name */
+.round-name {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 4.125rem;
+  letter-spacing: -2px;
+  color: var(--delicate-gold);
+}
+
+/* Logo */
+.logo {
+  position: absolute;
+  top: 190px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Team Data */
+.team-data {
+  position: absolute;
+  top: 332px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.team-red,
+.team-blue {
+  display: flex;
+  align-items: flex-start;
+  gap: 29px;
+}
+
+/* Team Seed */
+.team-seed-box {
+  font-size: 3rem;
+  color: var(--light-red);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-seed {
+  font-size: 6rem;
+  color: var(--delicate-gold);
+}
+
+.team-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 470px;
+  gap: 29px;
+}
+
+/* Team Flag */
+.team-flag {
+  --dimension: 83.05px;
+
+  width: var(--dimension);
+  height: var(--dimension);
+}
+
+/* Team Name */
+.team-name {
+  font-size: 3.8125rem;
+  color: var(--delicate-gold);
+  text-align: center;
+  line-height: 1.05;
+  width: 100%;
+  max-width: 350px;
+  display: grid;
+  align-content: center;
+}
+
+/* Shared height keeps both team panels aligned when either name wraps */
+.team-data.has-multiline-team-name .team-name {
+  min-height: 2.1em;
+}
+
+/* Player Names */
+.player-names {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 250px;
+}
+
+/* Player Name */
+.player-name {
+  font-size: 2.5rem;
+  color: var(--delicate-gold);
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* Versus Graphic */
+.team-vs {
+  background-image: url("static/vs.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 186px;
+  height: 83px;
+  transform: translateY(50px);
+  margin: 0 50px;
+}
+
+/* Sponsors */
+.sponsors {
+  position: absolute;
+  bottom: 20px;
+  right: 80px;
+  width: 273px;
+  height: 113px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sliderpals-sponsor {
+  max-width: 273px;
+}
+
+.sponsors > * {
+  max-height: 105px;
+}
