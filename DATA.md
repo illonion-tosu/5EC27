@@ -113,19 +113,32 @@ This will include the mappool and gameplay scene, as well as a number of others
 | player<Number>.id | Id of player | number | 12345678 |
 | player<Number>.name | Name of player | string | "Fairy Bread" |
 
-For the group-standings scene, teams may also include these optional properties:
+The group-standings scene loads standings from league-specific remote JSON
+endpoints configured in `group-standings/index.js`. The MAJOR and MINOR buttons
+select which standings are shown. Each response is an object whose keys are
+group names (`A`-`F`) and whose values are arrays of standings rows:
+
+```json
+{
+    "A": [
+        {"rank": 1, "team": "FI", "wl": "3-1", "pd": 5, "seed": 1}
+    ],
+    "B": []
+}
+```
 
 | Attribute | Description | Data Type | Example |
 | --------- | ----------- | --------- | ------- |
-| group | Group displayed by the standings scene (A-F) | string | "A" |
-| wins | Number of wins; displayed with `losses` as WL | number | 3 |
-| losses | Number of losses; displayed with `wins` as WL | number | 1 |
-| wl | Optional preformatted WL value; takes precedence over wins/losses | string | "3-1" |
-| pointDifference | Point difference, displayed as PD (`pd` is also accepted) | number | 5 |
+| A-F | Standings rows for the group | array(object) | `[{"rank": 1, "team": "FI"}]` |
+| rank | Rank displayed in the table; defaults to row position | number | 1 |
+| team | ISO 3166-1 alpha-2 country code used to display the flag | string | "FI" |
+| wl | Wins/losses display | string | "3-1" |
+| pd | Point difference displayed as PD | number | 5 |
+| seed | Team seed | number | 1 |
 
-Teams are listed in JSON order within each group; their row number is generated
-by the scene. The scene renders groups A-F and keeps at least four rows per
-table. Missing values are shown as `-`, and teams without a group are not shown.
+The scene renders groups A-F and keeps at least four rows per table. Missing
+groups render as empty groups; missing row values display as `-`, except `rank`,
+which defaults to the row position.
 
 ---
 

@@ -1,3 +1,4 @@
+/* Overlay */
 body {
   font-family: "Cormorant Infant", sans-serif;
   font-weight: 700;
@@ -13,12 +14,13 @@ body {
 
 .group-standing-title {
   font-weight: 700;
-  font-size: 66px;
+  font-size: 4.125rem;
   color: var(--delicate-gold);
   text-align: center;
   margin-top: 40px;
 }
 
+/* Group Standings */
 .group-standings-container {
   position: absolute;
   top: 228px;
@@ -42,7 +44,7 @@ body {
   background-color: #a90d42;
   color: var(--delicate-gold);
   font-weight: 700;
-  font-size: 30px;
+  font-size: 1.875rem;
 }
 
 .standings-table th {
@@ -51,9 +53,16 @@ body {
 }
 
 .standings-table td {
-  padding: 18px 16px;
+  padding: 15px;
   color: #ffffff;
-  font-size: 20px;
+  font-size: 1.25rem;
+}
+
+.standings-team-flag {
+  width: 36px;
+  height: 24px;
+  object-fit: cover;
+  vertical-align: middle;
 }
 
 .standings-table tbody tr:nth-child(odd) {
@@ -64,6 +73,7 @@ body {
   background-color: #73092d;
 }
 
+/* Sidebar */
 .sidebar {
   position: absolute;
   top: 0;
@@ -92,6 +102,7 @@ body {
   font-size: 1.25em;
 }
 
+/* Sidebar Buttons */
 .sidebar-button-container {
   width: 100%;
   display: flex;
@@ -122,6 +133,7 @@ body {
   width: 220px;
 }
 
+/* League Toggle */
 .toggle-active {
   background-color: rgb(32 121 44) !important;
 }
@@ -129,6 +141,7 @@ body {
   background-color: rgb(121 32 32) !important;
 }
 
+/* Hold Control */
 .hold-label {
   width: 220px;
   display: flex;
@@ -159,7 +172,7 @@ body {
 /* Sponsors */
 .sponsors {
   position: absolute;
-  bottom: 80px;
+  bottom: 95px;
   right: 50%;
   transform: translateX(50%);
   width: 273px;
