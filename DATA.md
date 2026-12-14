@@ -113,6 +113,33 @@ This will include the mappool and gameplay scene, as well as a number of others
 | player<Number>.id | Id of player | number | 12345678 |
 | player<Number>.name | Name of player | string | "Fairy Bread" |
 
+The group-standings scene loads standings from league-specific remote JSON
+endpoints configured in `group-standings/index.js`. The MAJOR and MINOR buttons
+select which standings are shown. Each response is an object whose keys are
+group names (`A`-`F`) and whose values are arrays of standings rows:
+
+```json
+{
+    "A": [
+        {"rank": 1, "team": "FI", "wl": "3-1", "pd": 5, "seed": 1}
+    ],
+    "B": []
+}
+```
+
+| Attribute | Description | Data Type | Example |
+| --------- | ----------- | --------- | ------- |
+| A-F | Standings rows for the group | array(object) | `[{"rank": 1, "team": "FI"}]` |
+| rank | Rank displayed in the table; defaults to row position | number | 1 |
+| team | ISO 3166-1 alpha-2 country code used to display the flag | string | "FI" |
+| wl | Wins/losses display | string | "3-1" |
+| pd | Point difference displayed as PD | number | 5 |
+| seed | Team seed | number | 1 |
+
+The scene renders groups A-F and keeps at least four rows per table. Missing
+groups render as empty groups; missing row values display as `-`, except `rank`,
+which defaults to the row position.
+
 ---
 
 ## team-stats.json
