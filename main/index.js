@@ -5,8 +5,10 @@ import { renderStars, toggleStarContainers } from "../_shared/core/stars.js"
 
 // Rounds and beatmaps
 const $roundName = $("#round-name")
+let beatmapsLoaded = false
 loadBeatmaps().then(beatmaps => {
     $roundName.text(beatmaps.roundName)
+    beatmapsLoaded = true
 })
 
 // Teams
@@ -95,6 +97,8 @@ function renderStats(stats) {
  * @param {Object|undefined} directPath - data.directPath
  */
 function updateNowPlaying(beatmapData, directPath) {
+    // Wait for the mappool, otherwise a mappool map is treated as "not in pool" until the beatmap changes
+    if (!beatmapsLoaded) return
     if (currentNowPlayingId === beatmapData.id && currentNowPlayingChecksum === beatmapData.checksum) return
 
     currentNowPlayingId = beatmapData.id
@@ -197,7 +201,7 @@ function calculateTeamScores(clients, mappoolBeatmap) {
 
     for (const client of clients) {
         let score = client.play.score
-        if (applyEZMultiplier && client.mods.name.includes("EZ")) {
+        if (applyEZMultiplier && client.play.mods.name.includes("EZ")) {
             score *= mappoolBeatmap.EZMultiplier
         }
 
@@ -268,6 +272,5 @@ setInterval(() => {
             : "top-right-vector.png"
 
         $nowPlayingTopRightVectorEl.attr("src", `static/vectors/${vector}`)
-        console.log($nowPlayingTopRightVectorEl);
     }
 }, 200)
