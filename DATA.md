@@ -14,7 +14,7 @@ This may include the mappool scene and the gameplay scene.
 {
     "roundName": "Grand Finals",
     "beatmaps": [
-        {"beatmap_id": 3625243, "mod": "NM", "order": 1, "isCustom": true, "isOriginal": true},
+        {"beatmap_id": 3625243, "mod": "NM", "order": 1, "isCustom": true, "isOriginal": true}
     ]
 }
 ```
@@ -95,12 +95,16 @@ This will include the mappool and gameplay scene, as well as a number of others
 [
     {
         "teamName": "Finland",
-        "ISO3166Alpha2" : "FI",
-        "seed" : 1,
-        "playerX" : {
+        "ISO3166Alpha2": "FI",
+        "seed": 1,
+        "player1": {
             "id": 12345678,
-            "name": "Fairy Bread
+            "name": "Fairy Bread"
         },
+        "player2": {
+            "id": 87654321,
+            "name": "Butter"
+        }
     }
 ]
 ```
@@ -110,35 +114,8 @@ This will include the mappool and gameplay scene, as well as a number of others
 | teamName | Name of team | string | "Finland" |
 | ISO3166Alpha2 | 2 Letter Country Code | string | "FI" |
 | seed | Team seed | number | 1 |
-| player<Number>.id | Id of player | number | 12345678 |
+| player<Number>.id | Id of player (`null` if not known yet) | number \| null | 12345678 |
 | player<Number>.name | Name of player | string | "Fairy Bread" |
-
-The group-standings scene loads standings from league-specific remote JSON
-endpoints configured in `group-standings/index.js`. The MAJOR and MINOR buttons
-select which standings are shown. Each response is an object whose keys are
-group names (`A`-`F`) and whose values are arrays of standings rows:
-
-```json
-{
-    "A": [
-        {"rank": 1, "team": "FI", "wl": "3-1", "pd": 5, "seed": 1}
-    ],
-    "B": []
-}
-```
-
-| Attribute | Description | Data Type | Example |
-| --------- | ----------- | --------- | ------- |
-| A-F | Standings rows for the group | array(object) | `[{"rank": 1, "team": "FI"}]` |
-| rank | Rank displayed in the table; defaults to row position | number | 1 |
-| team | ISO 3166-1 alpha-2 country code used to display the flag | string | "FI" |
-| wl | Wins/losses display | string | "3-1" |
-| pd | Point difference displayed as PD | number | 5 |
-| seed | Team seed | number | 1 |
-
-The scene renders groups A-F and keeps at least four rows per table. Missing
-groups render as empty groups; missing row values display as `-`, except `rank`,
-which defaults to the row position.
 
 ---
 
@@ -276,51 +253,51 @@ This is specifically used for the seeding scene, and will be used once throughou
         },
         "teamData": {
             "nm1": {
-                "score": "3793154",
+                "score": 3793154,
                 "rank": 2
             },
             "nm2": {
-                "score": "3281306",
+                "score": 3281306,
                 "rank": 3
             },
             "nm3": {
-                "score": "0",
+                "score": 0,
                 "rank": 3
             },
             "nm4": {
-                "score": "2988821",
+                "score": 2988821,
                 "rank": 2
             },
             "nm5": {
-                "score": "0",
+                "score": 0,
                 "rank": 7
             },
             "hd1": {
-                "score": "0",
+                "score": 0,
                 "rank": 13
             },
             "hd2": {
-                "score": "2637733",
+                "score": 2637733,
                 "rank": 4
             },
             "hr1": {
-                "score": "0",
+                "score": 0,
                 "rank": 3
             },
             "hr2": {
-                "score": "0",
+                "score": 0,
                 "rank": 15
             },
             "dt1": {
-                "score": "3386421",
+                "score": 3386421,
                 "rank": 6
             },
             "dt2": {
-                "score": "3616933",
+                "score": 3616933,
                 "rank": 3
             },
             "dt3": {
-                "score": "3555901",
+                "score": 3555901,
                 "rank": 2
             }
         }
@@ -336,6 +313,7 @@ This is specifically used for the seeding scene, and will be used once throughou
 | lastYearSeed | Team seed, last year | number | 1 |
 | lastYearPlacement | Where the team ended up, last year | number | 1 |
 | player<Number>.name | Name of player | string | "Fairy Bread" |
-| player<Number>.<ModId>Score | Score of the player for that Mod ID | string | 123345 |
+| player<Number>.rank | Rank of the player (as text, e.g. "#1,771") | string | "#1,771" |
+| player<Number>.<ModId>Score | Score of the player for that Mod ID | number | 123345 |
 | teamData.<ModId>.score | Score of the team | number | 123345 |
 | teamData.<ModId>.rank | Rank or the team on the map | number | 1 |
