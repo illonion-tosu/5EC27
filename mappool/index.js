@@ -17,7 +17,6 @@ const $roundName = $("#round-name")
 let allBeatmaps
 let totalPicks
 const TOTAL_BANS = 2
-const DEFAULT_TOTAL_PICKS = 5
 loadBeatmaps().then(beatmaps => {
     $roundName.text(beatmaps.roundName)
     allBeatmaps = beatmaps.beatmaps
@@ -28,7 +27,7 @@ loadBeatmaps().then(beatmaps => {
     }
 
     // Create picks and bans
-    switch (String(beatmaps.roundName).trim().toLowerCase()) {
+    switch (beatmaps.roundName.toLowerCase()) {
         case "group stage": case "gs": case "ro16": case "round of 16":
             totalPicks = 5
             break
@@ -38,11 +37,6 @@ loadBeatmaps().then(beatmaps => {
         case "finals": case "f": case "grand finals": case "gf": case "grandfinals":
             totalPicks = 7
             break
-        default:
-            totalPicks = DEFAULT_TOTAL_PICKS
-            console.warn(`Unrecognised round name "${beatmaps.roundName}" - defaulting to ${DEFAULT_TOTAL_PICKS} picks per team`)
-            $roundName.attr("title", `Unrecognised round name, defaulting to ${DEFAULT_TOTAL_PICKS} picks`)
-            break
     }
 
     setDefaultStarCount(totalPicks * 2 - 1, $teamStarContainerLeft, $teamStarContainerRight)
@@ -51,8 +45,6 @@ loadBeatmaps().then(beatmaps => {
         $pickMapContainerLeft.append(createPickBanMapWrapper())
         $pickMapContainerRight.append(createPickBanMapWrapper())
     }
-
-    restorePoolState()
 })
 
 /**
@@ -107,66 +99,6 @@ function createPickBanMapWrapper() {
     return $pickBanMapWrapper
 }
 
-// Pick / ban persistence (survives a page refresh)
-const POOL_STATE_KEY = "mappool-pick-ban-state"
-
-/**
- * Saves which map is in each pick / ban slot, and the label shown on every used mappool tile
- */
-function savePoolState() {
-    try {
-        const slots = $container => $container.children().map((_, child) => $(child).attr("data-id") || null).get()
-        const labels = {}
-        $(".mod-section > .map-tile.map-tile-picked, .mod-section > .map-tile.map-tile-banned").each((_, tile) => {
-            labels[$(tile).attr("data-id")] = $(tile).children().eq(9).text()
-        })
-        localStorage.setItem(POOL_STATE_KEY, JSON.stringify({
-            roundName: $roundName.text(),
-            banLeft: slots($banMapContainerLeft),
-            banRight: slots($banMapContainerRight),
-            pickLeft: slots($pickMapContainerLeft),
-            pickRight: slots($pickMapContainerRight),
-            labels
-        }))
-    } catch (error) {
-        console.warn("Could not save the pick / ban state", error)
-    }
-}
-
-/**
- * Restores saved picks and bans, if they belong to the current round
- */
-function restorePoolState() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(POOL_STATE_KEY) ?? "null")
-        if (!saved || saved.roundName !== $roundName.text()) return
-
-        const restoreSlots = ($container, ids, action) => {
-            const $children = $container.children()
-            ids.forEach((id, i) => {
-                const map = id && findBeatmap(id)
-                const $child = $children.eq(i)
-                if (!map || !$child.length) return
-
-                $child.attr("data-id", id).addClass("shown")
-                $child.children().eq(0).attr("src", `static/bats/${map.mod}-bat.png`)
-                $child.children().eq(1).text(`${map.mod}${map.order}`)
-
-                const $tile = $(`.mod-section > [data-id="${id}"]`).first()
-                $tile.addClass(action === "pick" ? "map-tile-picked" : "map-tile-banned")
-                if (action === "ban") $tile.children().eq(2).attr("src", "static/bats/BANNED-bat.png")
-                $tile.children().eq(8).css("opacity", "1")
-                $tile.children().eq(9).css("opacity", "1").text(saved.labels?.[id] ?? "")
-            })
-        }
-        restoreSlots($banMapContainerLeft, saved.banLeft ?? [], "ban")
-        restoreSlots($banMapContainerRight, saved.banRight ?? [], "ban")
-        restoreSlots($pickMapContainerLeft, saved.pickLeft ?? [], "pick")
-        restoreSlots($pickMapContainerRight, saved.pickRight ?? [], "pick")
-    } catch (error) {
-        console.warn("Could not restore the pick / ban state", error)
-    }
-}
 
 // Teams
 let allTeams
@@ -261,8 +193,6 @@ function mapClickEvent(event) {
         break
     }
 
-    savePoolState()
-
     if (action === "pick" && enableAutoAdvance) {
         scheduleSceneTransition(GAMEPLAY_SCENE_NAME, PICK_TO_TRANSITION_DELAY_MS)
     }
@@ -298,7 +228,6 @@ function clearMap(map) {
     $tile.children().eq(2).attr("src", `static/bats/${map.mod}-bat.png`)
     $tile.children().eq(8).css("opacity", "0")
     $tile.children().eq(9).css("opacity", "0")
-    savePoolState()
 
     // Allow autopick to pick it again
     $tile.removeAttr("data-is-autopicked")
@@ -504,11 +433,10 @@ function setWinner(scores, currentIpcState) {
     }
 
     // Scene transition
-    // Cookie values are strings. Use the stored first-to (it follows the client's best of in CLIENT mode)
     const stars = getStarCount()
     const redStarCount = Number(stars.redStarCount)
     const blueStarCount = Number(stars.blueStarCount)
-    const winningStars = Number(stars.firstTo) || totalPicks
+    const winningStars = totalPicks
 
     // Set winner information
     const winnerTeamName = redStarCount > blueStarCount ? currentTeamNameLeft : currentTeamNameRight
@@ -767,7 +695,6 @@ function mappoolOverrideSetBan() {
     $mappoolSectionChild.children().eq(8).css("opacity", "1")
     $mappoolSectionChild.children().eq(9).css("opacity", "1")
     $mappoolSectionChild.children().eq(9).text(`Banned by ${mappoolOverrideTeam === "left" ? currentTeamNameLeft : currentTeamNameRight}`)
-    savePoolState()
 }
 
 // Mappool Override Remove Ban
@@ -788,7 +715,6 @@ async function mappoolOverrideRemoveBan() {
     // For the actual child
     $child.removeAttr("data-id")
     $child.removeClass("shown")
-    savePoolState()
     await delay(500)
     $child.children().eq(0).attr("src", "")
     $child.children().eq(1).text("")
@@ -822,7 +748,6 @@ function mappoolOverrideSetPick() {
     $mappoolSectionChild.children().eq(8).css("opacity", "1")
     $mappoolSectionChild.children().eq(9).css("opacity", "1")
     $mappoolSectionChild.children().eq(9).text(`Picked by ${mappoolOverrideTeam === "left" ? currentTeamNameLeft : currentTeamNameRight}`)
-    savePoolState()
 }
 
 // Mappool Override Remove Pick
@@ -843,7 +768,6 @@ async function mappoolOverrideRemovePick() {
     // For the actual child
     $child.removeAttr("data-id")
     $child.removeClass("shown")
-    savePoolState()
     await delay(500)
     $child.children().eq(0).attr("src", "")
     $child.children().eq(1).text("")
