@@ -30,6 +30,19 @@ export function toggleStars(buttonText, button, redTeamStarContainer, blueTeamSt
 }
 
 /**
+ * Makes the stored star toggle state (cookie) match the toggle button's label, then applies it.
+ * Call once on load: the button label is the source of truth after a page refresh.
+ * @param {$element} buttonText Button text element
+ * @param {$element} redTeamStarContainer Container for red stars
+ * @param {$element} blueTeamStarContainer Container for blue stars
+ */
+export function syncStarToggle(buttonText, redTeamStarContainer, blueTeamStarContainer) {
+    const isOn = $(buttonText).text().trim().toLowerCase() === "on"
+    document.cookie = `toggleStarContainers=${isOn}; path=/`
+    toggleStarContainers(redTeamStarContainer, blueTeamStarContainer)
+}
+
+/**
  * Update the star count
  * @param {"red"|"blue"} side red / blue
  * @param {"plus"|"minus"} action plus / minus
@@ -53,10 +66,6 @@ export function updateStarCount(side, action, redTeamStarContainer, blueTeamStar
 
     saveStarCount()
     renderStars(redTeamStarContainer, blueTeamStarContainer)
-
-    // Set winner details
-    const currentWinner = redStarCount > blueStarCount ? redTeamName : blueStarCount > redStarCount ? blueTeamName : "none"
-    document.cookie = `currentWinner=${currentWinner}; path=/`
 }
 
 /**
@@ -78,9 +87,6 @@ export function setStarCounts(red, blue, bestOf, redTeamStarContainer, blueTeamS
 
     saveStarCount()
     renderStars(redTeamStarContainer, blueTeamStarContainer)
-
-    const currentWinner = redStarCount > blueStarCount ? redTeamName : blueStarCount > redStarCount ? blueTeamName : "none"
-    document.cookie = `currentWinner=${currentWinner}; path=/`
 }
 
 /**
@@ -160,7 +166,7 @@ export function renderStars(redTeamStarContainer, blueTeamStarContainer) {
  * @param {$element} $starContainer Either the container for red or blue stars
  * @param {number} firstTo Match First To 
  */
-function iterateStarImages(starCount, $starContainer) {
+function iterateStarImages(starCount, $starContainer, firstTo) {
     for (let i = 0; i < firstTo; i++) {
         $starContainer.append(createStarImage(i < starCount ? "fill" : "empty"))
     }

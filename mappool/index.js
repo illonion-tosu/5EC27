@@ -1,6 +1,6 @@
 import { updateChat } from "../_shared/core/chat.js"
 import { loadBeatmaps, findBeatmap, loadTeams, findTeam } from "../_shared/core/data.js"
-import { getStarCount, isStarOn, setDefaultStarCount, setStarCounts, toggleStars, updateStarCount } from "../_shared/core/stars.js"
+import { getStarCount, isStarOn, setDefaultStarCount, setStarCounts, syncStarToggle, toggleStars, updateStarCount } from "../_shared/core/stars.js"
 import { delay, getFlagPath } from "../_shared/core/utils.js"
 import { createTosuWsSocket } from "../_shared/core/websocket.js"
 
@@ -17,6 +17,7 @@ const $roundName = $("#round-name")
 let allBeatmaps
 let totalPicks
 const TOTAL_BANS = 2
+const DEFAULT_TOTAL_PICKS = 5
 loadBeatmaps().then(beatmaps => {
     $roundName.text(beatmaps.roundName)
     allBeatmaps = beatmaps.beatmaps
@@ -27,7 +28,7 @@ loadBeatmaps().then(beatmaps => {
     }
 
     // Create picks and bans
-    switch (beatmaps.roundName.toLowerCase()) {
+    switch (String(beatmaps.roundName).trim().toLowerCase()) {
         case "group stage": case "gs": case "ro16": case "round of 16":
             totalPicks = 5
             break
@@ -37,6 +38,11 @@ loadBeatmaps().then(beatmaps => {
         case "finals": case "f": case "grand finals": case "gf": case "grandfinals":
             totalPicks = 7
             break
+        default:
+            totalPicks = DEFAULT_TOTAL_PICKS
+            console.warn(`Unrecognised round name "${beatmaps.roundName}" - defaulting to ${DEFAULT_TOTAL_PICKS} picks per team`)
+            $roundName.attr("title", `Unrecognised round name, defaulting to ${DEFAULT_TOTAL_PICKS} picks`)
+            break
     }
 
     setDefaultStarCount(totalPicks * 2 - 1, $teamStarContainerLeft, $teamStarContainerRight)
@@ -45,6 +51,8 @@ loadBeatmaps().then(beatmaps => {
         $pickMapContainerLeft.append(createPickBanMapWrapper())
         $pickMapContainerRight.append(createPickBanMapWrapper())
     }
+
+    restorePoolState()
 })
 
 /**
@@ -97,6 +105,67 @@ function createPickBanMapWrapper() {
     )
 
     return $pickBanMapWrapper
+}
+
+// Pick / ban persistence (survives a page refresh)
+const POOL_STATE_KEY = "mappool-pick-ban-state"
+
+/**
+ * Saves which map is in each pick / ban slot, and the label shown on every used mappool tile
+ */
+function savePoolState() {
+    try {
+        const slots = $container => $container.children().map((_, child) => $(child).attr("data-id") || null).get()
+        const labels = {}
+        $(".mod-section > .map-tile.map-tile-picked, .mod-section > .map-tile.map-tile-banned").each((_, tile) => {
+            labels[$(tile).attr("data-id")] = $(tile).children().eq(9).text()
+        })
+        localStorage.setItem(POOL_STATE_KEY, JSON.stringify({
+            roundName: $roundName.text(),
+            banLeft: slots($banMapContainerLeft),
+            banRight: slots($banMapContainerRight),
+            pickLeft: slots($pickMapContainerLeft),
+            pickRight: slots($pickMapContainerRight),
+            labels
+        }))
+    } catch (error) {
+        console.warn("Could not save the pick / ban state", error)
+    }
+}
+
+/**
+ * Restores saved picks and bans, if they belong to the current round
+ */
+function restorePoolState() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(POOL_STATE_KEY) ?? "null")
+        if (!saved || saved.roundName !== $roundName.text()) return
+
+        const restoreSlots = ($container, ids, action) => {
+            const $children = $container.children()
+            ids.forEach((id, i) => {
+                const map = id && findBeatmap(id)
+                const $child = $children.eq(i)
+                if (!map || !$child.length) return
+
+                $child.attr("data-id", id).addClass("shown")
+                $child.children().eq(0).attr("src", `static/bats/${map.mod}-bat.png`)
+                $child.children().eq(1).text(`${map.mod}${map.order}`)
+
+                const $tile = $(`.mod-section > [data-id="${id}"]`).first()
+                $tile.addClass(action === "pick" ? "map-tile-picked" : "map-tile-banned")
+                if (action === "ban") $tile.children().eq(2).attr("src", "static/bats/BANNED-bat.png")
+                $tile.children().eq(8).css("opacity", "1")
+                $tile.children().eq(9).css("opacity", "1").text(saved.labels?.[id] ?? "")
+            })
+        }
+        restoreSlots($banMapContainerLeft, saved.banLeft ?? [], "ban")
+        restoreSlots($banMapContainerRight, saved.banRight ?? [], "ban")
+        restoreSlots($pickMapContainerLeft, saved.pickLeft ?? [], "pick")
+        restoreSlots($pickMapContainerRight, saved.pickRight ?? [], "pick")
+    } catch (error) {
+        console.warn("Could not restore the pick / ban state", error)
+    }
 }
 
 // Teams
@@ -176,7 +245,7 @@ function mapClickEvent(event) {
         const $child = $currentContainer.children().eq(i)
 
         // Set ban image and text
-        if ($child.attr("data-id") !== undefined) continue
+        if ($child.attr("data-id")) continue
         $child.attr("data-id", currentMapId)
         $child.addClass("shown")
         $child.children().eq(0).attr("src", `static/bats/${currentMap.mod}-bat.png`)
@@ -192,7 +261,9 @@ function mapClickEvent(event) {
         break
     }
 
-    if (action === "pick") {
+    savePoolState()
+
+    if (action === "pick" && enableAutoAdvance) {
         scheduleSceneTransition(GAMEPLAY_SCENE_NAME, PICK_TO_TRANSITION_DELAY_MS)
     }
 }
@@ -227,9 +298,10 @@ function clearMap(map) {
     $tile.children().eq(2).attr("src", `static/bats/${map.mod}-bat.png`)
     $tile.children().eq(8).css("opacity", "0")
     $tile.children().eq(9).css("opacity", "0")
+    savePoolState()
 
     // Allow autopick to pick it again
-    $(`#${map.beatmap_id}`).removeAttr("data-is-autopicked")
+    $tile.removeAttr("data-is-autopicked")
 }
 
 /**
@@ -280,13 +352,16 @@ function updateNowPlaying(beatmapData) {
     // Check for mappool map
     currentMappoolBeatmap = findBeatmap(currentNowPlayingId)
     if (currentMappoolBeatmap) {
-        // Find element
-        const $element = $(`#${currentNowPlayingId}`)
+        // Find the map tile in the mappool (tiles only carry data-id, not an id)
+        const $element = $(`.map-tile[data-id="${currentMappoolBeatmap.beatmap_id}"]`)
 
         // Click event
         const isAutopicked = $element.attr("data-is-autopicked") === "true"
 
-        if (isAutopickToggled && $element.length && !isAutopicked) {
+        // Skip maps that are already picked / banned and the tiebreaker, since a click does nothing for them
+        const isAvailable = !$element.hasClass("map-tile-picked") && !$element.hasClass("map-tile-banned") && currentMappoolBeatmap.mod !== "TB"
+
+        if (isAutopickToggled && $element.length && !isAutopicked && isAvailable) {
             // Check if autopicked already
             const event = new MouseEvent("mousedown", {
                 bubbles: true,
@@ -317,7 +392,7 @@ function calculateTeamScores(clients, mappoolBeatmap) {
 
     for (const client of clients) {
         let score = client.play.score
-        if (applyEZMultiplier && client.mods.name.includes("EZ")) {
+        if (applyEZMultiplier && client.play?.mods?.name?.includes("EZ")) {
             score *= mappoolBeatmap.EZMultiplier
         }
 
@@ -339,7 +414,7 @@ let lastClientStars = null
  */
 function syncClientStars(tourney) {
     const points = tourney.points
-    if (!points || tourney.bestOF === undefined) return
+    if (!points || !tourney.bestOF) return
 
     const key = `${points.left}|${points.right}|${tourney.bestOF}`
     if (key === lastClientStars) return
@@ -429,14 +504,19 @@ function setWinner(scores, currentIpcState) {
     }
 
     // Scene transition
-    const { redStarCount, blueStarCount } = getStarCount()
+    // Cookie values are strings. Use the stored first-to (it follows the client's best of in CLIENT mode)
+    const stars = getStarCount()
+    const redStarCount = Number(stars.redStarCount)
+    const blueStarCount = Number(stars.blueStarCount)
+    const winningStars = Number(stars.firstTo) || totalPicks
 
     // Set winner information
-    document.cookie = `winnerTeam=${redStarCount > blueStarCount ? currentTeamNameLeft : currentTeamNameRight}; path=/`
+    const winnerTeamName = redStarCount > blueStarCount ? currentTeamNameLeft : currentTeamNameRight
+    if (winnerTeamName) document.cookie = `winnerTeam=${winnerTeamName}; path=/`
 
-    if (ipcState === 4 && isStarOn() && redStarCount < totalPicks && blueStarCount < totalPicks) {
+    if (ipcState === 4 && isStarOn() && enableAutoAdvance && redStarCount < winningStars && blueStarCount < winningStars) {
         scheduleSceneTransition(MAPPOOL_SCENE_NAME, PICK_TO_TRANSITION_DELAY_MS)
-    } else if (ipcState === 4 && isStarOn() && enableAutoAdvance && (redStarCount === totalPicks || blueStarCount === totalPicks)) {
+    } else if (ipcState === 4 && isStarOn() && enableAutoAdvance && (redStarCount >= winningStars || blueStarCount >= winningStars)) {
         scheduleSceneTransition(WINNER_SCENE_NAME, PICK_TO_TRANSITION_DELAY_MS)
     } else if ((ipcState === 2 || ipcState === 3) && enableAutoAdvance) {
         scheduleSceneTransition(GAMEPLAY_SCENE_NAME, 0)
@@ -554,8 +634,10 @@ function toggleStarControl() {
 // Mappool override section
 const $mappoolOverrideColumn = $("#mappool-override-column")
 const $mappoolOverrideActionSelect = $("#mappool-override-action-select")
+let mappoolOverrideTeam, mappoolOverrideTileNumber, mappoolOverrideMap
 
 $(window).on("load", () => {
+    syncStarToggle($toggleStarsText, $teamStarContainerLeft, $teamStarContainerRight)
     $setNextPickerLeft.on("click", () => setNextPicker("left"))
     $setNextPickerRight.on("click", () => setNextPicker("right"))
     $nextPickerNone.on("click", () => setNextPicker("none"))
@@ -569,12 +651,17 @@ $(window).on("load", () => {
     $starSectionRightMinus.on("click", () => updateStarCount("blue", "minus", $teamStarContainerLeft, $teamStarContainerRight))
     $toggleStars.on("click", () => toggleStars($toggleStarsText, $toggleStars, $teamStarContainerLeft, $teamStarContainerRight))
     $toggleTournamentStars.on("click", toggleStarControl)
-    $mappoolOverrideActionSelect.on("click", () => mappoolOverrideChangeAction())
+    $mappoolOverrideActionSelect.on("change", () => mappoolOverrideChangeAction())
     $autoAdvanceButton.on("click", () => switchAutoAdvance())
 })
 
 function mappoolOverrideChangeAction() {
     const mappoolOverrideAction = $mappoolOverrideActionSelect.val()
+
+    // Forget the selection from the previous action so Apply can't act on stale data
+    mappoolOverrideTeam = undefined
+    mappoolOverrideTileNumber = undefined
+    mappoolOverrideMap = undefined
 
     // Remove last elements
     $mappoolOverrideColumn.children().slice(3).remove()
@@ -641,13 +728,11 @@ function mappoolOverrideChangeAction() {
 }
 
 // Set Mappool Override Information
-let mappoolOverrideTeam, mappoolOverrideTileNumber
 function setMappoolOverrideInformation() {
     [mappoolOverrideTeam, mappoolOverrideTileNumber] = $("#which-action-select").val().split("|")
 }
 
 // Mappool Override Select Map
-let mappoolOverrideMap
 function mappoolOverrideSelectMap() {
     mappoolOverrideMap = this.id
     $(".mappool-override-beatmaps").css({ backgroundColor: "transparent", color: "white" })
@@ -667,12 +752,7 @@ function mappoolOverrideSetBan() {
 
     // Get rid of previous information
     const $child = $currentBanContainer.children().eq(Number(mappoolOverrideTileNumber))
-    const previousId = $child.attr("data-id")
-    const $previousMappoolSectionChild = $(`.mod-section > [data-id="${previousId}"]`).first()
-    $previousMappoolSectionChild.removeClass("map-tile-banned")
-    $previousMappoolSectionChild.children().eq(2).attr("src", `static/bats/${currentMap.mod}-bat.png`)
-    $previousMappoolSectionChild.children().eq(8).css("opacity", "0")
-    $previousMappoolSectionChild.children().eq(9).css("opacity", "0")
+    resetMappoolTile($child.attr("data-id"))
 
     // Set information
     $child.attr("data-id", mappoolOverrideMap)
@@ -687,6 +767,7 @@ function mappoolOverrideSetBan() {
     $mappoolSectionChild.children().eq(8).css("opacity", "1")
     $mappoolSectionChild.children().eq(9).css("opacity", "1")
     $mappoolSectionChild.children().eq(9).text(`Banned by ${mappoolOverrideTeam === "left" ? currentTeamNameLeft : currentTeamNameRight}`)
+    savePoolState()
 }
 
 // Mappool Override Remove Ban
@@ -699,18 +780,15 @@ async function mappoolOverrideRemoveBan() {
     // Get rid of previous information
     const $child = $currentBanContainer.children().eq(Number(mappoolOverrideTileNumber))
     const previousId = $child.attr("data-id")
-    const currentMap = findBeatmap(previousId)
+    if (!previousId) return // Empty slot, nothing to remove
 
     // For mappool in the middle
-    const $previousMappoolSectionChild = $(`.mod-section > [data-id="${previousId}"]`).first()
-    $previousMappoolSectionChild.removeClass("map-tile-banned")
-    $previousMappoolSectionChild.children().eq(2).attr("src", `static/bats/${currentMap.mod}-bat.png`)
-    $previousMappoolSectionChild.children().eq(8).css("opacity", "0")
-    $previousMappoolSectionChild.children().eq(9).css("opacity", "0")
+    resetMappoolTile(previousId)
 
     // For the actual child
-    $child.attr("data-id", "")
+    $child.removeAttr("data-id")
     $child.removeClass("shown")
+    savePoolState()
     await delay(500)
     $child.children().eq(0).attr("src", "")
     $child.children().eq(1).text("")
@@ -729,12 +807,7 @@ function mappoolOverrideSetPick() {
 
     // Get rid of previous information
     const $child = $currentMappoolContainer.children().eq(Number(mappoolOverrideTileNumber))
-    const previousId = $child.attr("data-id")
-    const $previousMappoolSectionChild = $(`.mod-section > [data-id="${previousId}"]`).first()
-    $previousMappoolSectionChild.removeClass("map-tile-picked", "map-tile-banned")
-    $previousMappoolSectionChild.children().eq(2).attr("src", `static/bats/${currentMap.mod}-bat.png`)
-    $previousMappoolSectionChild.children().eq(8).css("opacity", "0")
-    $previousMappoolSectionChild.children().eq(9).css("opacity", "0")
+    resetMappoolTile($child.attr("data-id"))
 
     // Set information
     $child.attr("data-id", mappoolOverrideMap)
@@ -749,6 +822,7 @@ function mappoolOverrideSetPick() {
     $mappoolSectionChild.children().eq(8).css("opacity", "1")
     $mappoolSectionChild.children().eq(9).css("opacity", "1")
     $mappoolSectionChild.children().eq(9).text(`Picked by ${mappoolOverrideTeam === "left" ? currentTeamNameLeft : currentTeamNameRight}`)
+    savePoolState()
 }
 
 // Mappool Override Remove Pick
@@ -761,21 +835,35 @@ async function mappoolOverrideRemovePick() {
     // Get rid of previous information
     const $child = $currentMappoolContainer.children().eq(Number(mappoolOverrideTileNumber))
     const previousId = $child.attr("data-id")
-    const currentMap = findBeatmap(previousId)
+    if (!previousId) return // Empty slot, nothing to remove
 
     // For mappool in the middle
-    const $previousMappoolSectionChild = $(`.mod-section > [data-id="${previousId}"]`).first()
-    $previousMappoolSectionChild.removeClass("map-tile-banned")
-    $previousMappoolSectionChild.children().eq(2).attr("src", `static/bats/${currentMap.mod}-bat.png`)
-    $previousMappoolSectionChild.children().eq(8).css("opacity", "0")
-    $previousMappoolSectionChild.children().eq(9).css("opacity", "0")
+    resetMappoolTile(previousId)
 
     // For the actual child
-    $child.attr("data-id", "")
+    $child.removeAttr("data-id")
     $child.removeClass("shown")
+    savePoolState()
     await delay(500)
     $child.children().eq(0).attr("src", "")
     $child.children().eq(1).text("")
+}
+
+/**
+ * Resets a mappool tile (in the middle section) back to its unpicked / unbanned state
+ * Uses the tile's own map for the bat image
+ * Does nothing when there is no map ID (an empty slot)
+ * @param {string|undefined} beatmapId - Beatmap ID of the tile
+ */
+function resetMappoolTile(beatmapId) {
+    if (!beatmapId) return
+
+    const previousMap = findBeatmap(beatmapId)
+    const $tile = $(`.mod-section > [data-id="${beatmapId}"]`).first()
+    $tile.removeClass("map-tile-picked map-tile-banned")
+    if (previousMap) $tile.children().eq(2).attr("src", `static/bats/${previousMap.mod}-bat.png`)
+    $tile.children().eq(8).css("opacity", "0")
+    $tile.children().eq(9).css("opacity", "0")
 }
 
 // Create h2 title
@@ -784,7 +872,7 @@ function createH2Title(text) {
 }
 
 // OBS Information
-const $sceneCollection = $('#sceneCollection')
+const $sceneCollection = $('#scene-collection')
 const $autoAdvanceTimerContainer = $('#autoAdvanceTimer')
 const $autoAdvanceTimerLabel = $('#autoAdvanceTimerLabel')
 
@@ -812,31 +900,43 @@ obsGetScenes(scenes => {
     })
 })
 
-function scheduleSceneTransition(targetSceneName, delayMs) {
-    const createTransitionTask = (duration) => setTimeout(() => {
-        obsGetCurrentScene((currentScene) => {
-            if (currentScene.name === targetSceneName) {
-                $autoAdvanceTimerLabel.text(`Already on ${targetSceneName}\n`);
-                return
-            }
-            obsSetCurrentScene(targetSceneName)
-            $autoAdvanceTimerContainer.css('opacity', '0')
-        })
-    }, duration)
+let autoAdvanceCountUp
 
+function hideAutoAdvanceTimer() {
+    $autoAdvanceTimerContainer.css('opacity', '0')
+}
+
+function scheduleSceneTransition(targetSceneName, delayMs) {
     // use global timeout for this overlay, the pick/ban style doesn't lend to repeated pick events so
     // no point in idempotence
     clearTimeout(sceneTransitionTimeoutID)
-    sceneTransitionTimeoutID = createTransitionTask(delayMs)
 
-    const autoadvance_timer_time = new CountUp('autoAdvanceTimerTime',
+    // Stop the previous countdown so two animations don't fight over the same element
+    autoAdvanceCountUp?.reset()
+    autoAdvanceCountUp = undefined
+
+    sceneTransitionTimeoutID = setTimeout(() => {
+        obsGetCurrentScene((currentScene) => {
+            hideAutoAdvanceTimer()
+            if (currentScene.name === targetSceneName) return
+            obsSetCurrentScene(targetSceneName)
+        })
+    }, delayMs)
+
+    // No countdown for an immediate switch (CountUp turns a duration of 0 into 2 seconds)
+    if (delayMs <= 0) {
+        hideAutoAdvanceTimer()
+        return
+    }
+
+    autoAdvanceCountUp = new CountUp('autoAdvanceTimerTime',
         delayMs / 1000,
         0,
         1,
         delayMs / 1000,
         {useEasing: false, suffix: 's'}
     )
-    autoadvance_timer_time.start()
+    autoAdvanceCountUp.start()
     $autoAdvanceTimerContainer.css('opacity', '1')
     $autoAdvanceTimerLabel.text(`Switching to ${targetSceneName} in`)
 }
