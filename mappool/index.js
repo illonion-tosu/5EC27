@@ -133,6 +133,16 @@ const MAPPOOL_SCENE_NAME = "Mappool"
 const WINNER_SCENE_NAME = "Winner"
 
 /**
+ * Toggle Auto Advance
+ */
+const $autoAdvanceButton = $('#auto-advance-button')
+let enableAutoAdvance = false
+function switchAutoAdvance() {
+    enableAutoAdvance = !enableAutoAdvance
+    $autoAdvanceButton.text(`AUTO ADVANCE: ${enableAutoAdvance ? "ON" : "OFF"}`)
+}
+
+/**
  * Map Click Event
  */
 function mapClickEvent(event) {
@@ -383,18 +393,6 @@ function checkTiebreaker() {
 // IPC State
 let ipcState
 let checkedWinner
-
-// Auto Advanced Button
-const $autoAdvanceButton = $('#auto-advance-button')
-
-/**
- * Toggle Auto Advance
- */
-let enableAutoAdvance = false
-function switchAutoAdvance() {
-    enableAutoAdvance = !enableAutoAdvance
-    $autoAdvanceButton.text(`AUTO ADVANCE: ${enableAutoAdvance ? "ON" : "OFF"}`)
-}
 
 /**
  * If the IPC State is the same as before, do nothing
@@ -707,8 +705,7 @@ async function mappoolOverrideRemoveBan() {
     // Get rid of previous information
     const $child = $currentBanContainer.children().eq(Number(mappoolOverrideTileNumber))
     const previousId = $child.attr("data-id")
-    if (!previousId) return // Empty slot, nothing to remove
-
+    if (!previousId) return
     // For mappool in the middle
     resetMappoolTile(previousId)
 
@@ -760,7 +757,7 @@ async function mappoolOverrideRemovePick() {
     // Get rid of previous information
     const $child = $currentMappoolContainer.children().eq(Number(mappoolOverrideTileNumber))
     const previousId = $child.attr("data-id")
-    if (!previousId) return // Empty slot, nothing to remove
+    if (!previousId) return
 
     // For mappool in the middle
     resetMappoolTile(previousId)
@@ -831,8 +828,6 @@ function hideAutoAdvanceTimer() {
 }
 
 function scheduleSceneTransition(targetSceneName, delayMs) {
-    // use global timeout for this overlay, the pick/ban style doesn't lend to repeated pick events so
-    // no point in idempotence
     clearTimeout(sceneTransitionTimeoutID)
 
     // Stop the previous countdown so two animations don't fight over the same element

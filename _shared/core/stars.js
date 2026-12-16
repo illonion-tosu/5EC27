@@ -48,10 +48,8 @@ export function syncStarToggle(buttonText, redTeamStarContainer, blueTeamStarCon
  * @param {"plus"|"minus"} action plus / minus
  * @param {$element} redTeamStarContainer Container for red stars
  * @param {$element} blueTeamStarContainer Container for blue stars
- * @param {string} redTeamName red team anme
- * @param {string} blueTeamName blue team name
  */
-export function updateStarCount(side, action, redTeamStarContainer, blueTeamStarContainer, redTeamName, blueTeamName) {
+export function updateStarCount(side, action, redTeamStarContainer, blueTeamStarContainer) {
     // Update star count
     if (side === "red" && action === "plus") redStarCount++
     else if (side === "red" && action === "minus") redStarCount--
@@ -76,10 +74,8 @@ export function updateStarCount(side, action, redTeamStarContainer, blueTeamStar
  * @param {number} bestOf Match Best Of
  * @param {$element} redTeamStarContainer Container for red stars
  * @param {$element} blueTeamStarContainer Container for blue stars
- * @param {string} redTeamName red team name
- * @param {string} blueTeamName blue team name
  */
-export function setStarCounts(red, blue, bestOf, redTeamStarContainer, blueTeamStarContainer, redTeamName, blueTeamName) {
+export function setStarCounts(red, blue, bestOf, redTeamStarContainer, blueTeamStarContainer) {
     totalBestOf = bestOf
     firstTo = Math.ceil(totalBestOf / 2)
     redStarCount = Math.min(Math.max(Number(red) || 0, 0), firstTo)
@@ -164,9 +160,8 @@ export function renderStars(redTeamStarContainer, blueTeamStarContainer) {
  * Inserts generated image into star container
  * @param {number} starCount Star count - used to determine if the image should be the "fill" or "empty" image
  * @param {$element} $starContainer Either the container for red or blue stars
- * @param {number} firstTo Match First To 
  */
-function iterateStarImages(starCount, $starContainer, firstTo) {
+function iterateStarImages(starCount, $starContainer) {
     for (let i = 0; i < firstTo; i++) {
         $starContainer.append(createStarImage(i < starCount ? "fill" : "empty"))
     }
