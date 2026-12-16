@@ -161,8 +161,8 @@ export function renderStars(redTeamStarContainer, blueTeamStarContainer) {
  * @param {number} starCount Star count - used to determine if the image should be the "fill" or "empty" image
  * @param {$element} $starContainer Either the container for red or blue stars
  */
-function iterateStarImages(starCount, $starContainer) {
-    for (let i = 0; i < firstTo; i++) {
+function iterateStarImages(starCount, $starContainer, starLimit) {
+    for (let i = 0; i < starLimit; i++) {
         $starContainer.append(createStarImage(i < starCount ? "fill" : "empty"))
     }
 }
