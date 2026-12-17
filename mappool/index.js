@@ -1,7 +1,7 @@
 import { updateChat } from "../_shared/core/chat.js"
 import { loadBeatmaps, findBeatmap, loadTeams, findTeam } from "../_shared/core/data.js"
 import { getStarCount, isStarOn, setDefaultStarCount, setStarCounts, syncStarToggle, toggleStars, updateStarCount } from "../_shared/core/stars.js"
-import { delay, getFlagPath } from "../_shared/core/utils.js"
+import { delay, getCookie, getFlagPath } from "../_shared/core/utils.js"
 import { createTosuWsSocket } from "../_shared/core/websocket.js"
 
 // Pick Map Containers
@@ -360,6 +360,7 @@ function syncClientStars(tourney) {
     lastClientStars = key
 
     setStarCounts(points.left, points.right, tourney.bestOF, $teamStarContainerLeft, $teamStarContainerRight)
+    setWinnerTeamFromStars()
 }
 
 // Tiebreaker autopick
@@ -395,26 +396,42 @@ let ipcState
 let checkedWinner
 
 /**
- * If the IPC State is the same as before, do nothing
- * If the IPC State is not 4, turn checkedWinner to false and then do nothing
- * If the IPC State is 4, but checkdWinner is false, do nothing
- * If stars are not turned on, do nothing
- * If the current map is not a mappool beatmap, do nothing
- * If all guards are paseed, set the winner
- * 
- * @param {object} scores 
- * @param {number} currentIpcState 
- * @returns 
+ * Writes the team with the most stars to the cookie used by the winner scene.
+ * This is kept separate from IPC state so manual star changes update the winner immediately.
+ */
+function setWinnerTeamFromStars() {
+    const { redStarCount, blueStarCount } = getStarCount()
+    const redCount = Number(redStarCount)
+    const blueCount = Number(blueStarCount)
+
+    let winnerTeamName = null
+    if (redCount > blueCount) winnerTeamName = currentTeamNameLeft
+    else if (blueCount > redCount) winnerTeamName = currentTeamNameRight
+
+    if (winnerTeamName) {
+        if (getCookie("winnerTeam") !== winnerTeamName) {
+            document.cookie = `winnerTeam=${winnerTeamName}; path=/`
+        }
+    } else {
+        document.cookie = "winnerTeam=; path=/; max-age=0"
+    }
+}
+
+/**
+ * Updates map-result stars once per IPC 4 transition, then independently
+ * keeps the winner cookie and scene transitions in sync.
+ *
+ * @param {object} scores
+ * @param {number} currentIpcState
  */
 function setWinner(scores, currentIpcState) {
-    // Check IPC State
-    if (ipcState === currentIpcState) return
+    const ipcStateChanged = ipcState !== currentIpcState
     ipcState = currentIpcState
 
     // Checked winner
-    if (ipcState !== 4) checkedWinner = false
+    if (ipcStateChanged && ipcState !== 4) checkedWinner = false
     
-    if (ipcState === 4 && !checkedWinner) {
+    if (ipcStateChanged && ipcState === 4 && !checkedWinner) {
         checkedWinner = true
 
         // In CLIENT mode the tournament client owns the stars, so don't add one ourselves
@@ -434,18 +451,19 @@ function setWinner(scores, currentIpcState) {
     const stars = getStarCount()
     const redStarCount = Number(stars.redStarCount)
     const blueStarCount = Number(stars.blueStarCount)
-    const winningStars = totalPicks
+    const winningStars = Number(stars.firstTo) || totalPicks
 
-    // Set winner information
-    const winnerTeamName = redStarCount > blueStarCount ? currentTeamNameLeft : currentTeamNameRight
-    if (winnerTeamName) document.cookie = `winnerTeam=${winnerTeamName}; path=/`
+    // Set winner information independently of IPC state
+    setWinnerTeamFromStars()
 
-    if (ipcState === 4 && isStarOn() && enableAutoAdvance && redStarCount < winningStars && blueStarCount < winningStars) {
-        scheduleSceneTransition(MAPPOOL_SCENE_NAME, PICK_TO_TRANSITION_DELAY_MS)
-    } else if (ipcState === 4 && isStarOn() && enableAutoAdvance && (redStarCount >= winningStars || blueStarCount >= winningStars)) {
-        scheduleSceneTransition(WINNER_SCENE_NAME, PICK_TO_TRANSITION_DELAY_MS)
-    } else if ((ipcState === 2 || ipcState === 3) && enableAutoAdvance) {
-        scheduleSceneTransition(GAMEPLAY_SCENE_NAME, 0)
+    if (ipcStateChanged) {
+        if (ipcState === 4 && isStarOn() && enableAutoAdvance && redStarCount < winningStars && blueStarCount < winningStars) {
+            scheduleSceneTransition(MAPPOOL_SCENE_NAME, PICK_TO_TRANSITION_DELAY_MS)
+        } else if (ipcState === 4 && isStarOn() && enableAutoAdvance && (redStarCount >= winningStars || blueStarCount >= winningStars)) {
+            scheduleSceneTransition(WINNER_SCENE_NAME, PICK_TO_TRANSITION_DELAY_MS)
+        } else if ((ipcState === 2 || ipcState === 3) && enableAutoAdvance) {
+            scheduleSceneTransition(GAMEPLAY_SCENE_NAME, 0)
+        }
     }
 }
 
@@ -571,10 +589,22 @@ $(window).on("load", () => {
     $setCurrentPickerRight.on("click", () => setCurrentPicker("right"))
     $currentPickerNone.on("click", () => setCurrentPicker("none"))
     $toggleAutopick.on("click", toggleAutopick)
-    $starSectionLeftPlus.on("click", () => updateStarCount("red", "plus", $teamStarContainerLeft, $teamStarContainerRight))
-    $starSectionLeftMinus.on("click", () => updateStarCount("red", "minus", $teamStarContainerLeft, $teamStarContainerRight))
-    $starSectionRightPlus.on("click", () => updateStarCount("blue", "plus", $teamStarContainerLeft, $teamStarContainerRight))
-    $starSectionRightMinus.on("click", () => updateStarCount("blue", "minus", $teamStarContainerLeft, $teamStarContainerRight))
+    $starSectionLeftPlus.on("click", () => {
+        updateStarCount("red", "plus", $teamStarContainerLeft, $teamStarContainerRight)
+        setWinnerTeamFromStars()
+    })
+    $starSectionLeftMinus.on("click", () => {
+        updateStarCount("red", "minus", $teamStarContainerLeft, $teamStarContainerRight)
+        setWinnerTeamFromStars()
+    })
+    $starSectionRightPlus.on("click", () => {
+        updateStarCount("blue", "plus", $teamStarContainerLeft, $teamStarContainerRight)
+        setWinnerTeamFromStars()
+    })
+    $starSectionRightMinus.on("click", () => {
+        updateStarCount("blue", "minus", $teamStarContainerLeft, $teamStarContainerRight)
+        setWinnerTeamFromStars()
+    })
     $toggleStars.on("click", () => toggleStars($toggleStarsText, $toggleStars, $teamStarContainerLeft, $teamStarContainerRight))
     $toggleTournamentStars.on("click", toggleStarControl)
     $mappoolOverrideActionSelect.on("change", () => mappoolOverrideChangeAction())
