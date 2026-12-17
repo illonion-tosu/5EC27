@@ -7,6 +7,7 @@
 .overlay {
   font-family: "Cormorant Infant", serif;
   font-weight: 700;
+  user-select: none;
 }
 
 /* Images */
