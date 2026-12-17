@@ -199,7 +199,7 @@ function mapClickEvent(event) {
         action === "ban" && $mappoolSectionChild.children().eq(2).attr("src", `static/bats/BANNED-bat.png`)
         $mappoolSectionChild.children().eq(8).css("opacity", "1")
         $mappoolSectionChild.children().eq(9).css("opacity", "1")
-        $mappoolSectionChild.children().eq(9).text(`${action === "ban" ? "Banned" : "picked"} by ${team === "left" ? currentTeamNameLeft : currentTeamNameRight}`)
+        $mappoolSectionChild.children().eq(9).text(`${action === "ban" ? "Banned" : "Picked"} by ${team === "left" ? currentTeamNameLeft : currentTeamNameRight}`)
         break
     }
 
