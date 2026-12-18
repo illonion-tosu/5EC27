@@ -119,6 +119,7 @@
     center / cover;
   width: 176px;
   height: 100%;
+  filter: brightness(0.8);
 }
 
 /* Now Playing Metadata */
