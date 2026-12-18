@@ -4,7 +4,7 @@
  */
 function registerSocketEventLoggers(socket) {
     socket.onopen = () => { console.log("Successfully Connected"); };
-    socket.onclose = event => { console.log("Socket Closed Connection: ", event); socket.send("Client Closed!"); };
+    socket.onclose = event => { console.log("Socket Closed Connection: ", event); };
     socket.onerror = error => { console.log("Socket Error: ", error); };
 }
 

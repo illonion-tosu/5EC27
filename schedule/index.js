@@ -287,7 +287,7 @@ function displayMatch(match) {
   })
 
   $roundName.text(match.round || "Match")
-  $comingUpTeams.text(`${match.red_team} vs ${match.blue_team}`)
+  $comingUpTeams.text(`${match.red_team} vs. ${match.blue_team}`)
 }
 
 // Select Match

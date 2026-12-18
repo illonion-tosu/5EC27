@@ -2,6 +2,7 @@
 body {
   font-family: "Cormorant Infant", sans-serif;
   font-weight: 700;
+  user-select: none;
 }
 
 /* Images */
@@ -188,5 +189,5 @@ body {
 }
 
 .sponsors > * {
-  max-height: 105px;
+  max-height: 90px;
 }
