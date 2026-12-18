@@ -388,12 +388,6 @@ body {
   color: var(--delicate-gold);
   font-size: 1.25rem;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    black 60px,
-    black 100%
-  );
   mask-image: linear-gradient(to bottom, transparent 0, black 60px, black 100%);
 }
 
