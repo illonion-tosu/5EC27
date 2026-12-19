@@ -1,3 +1,10 @@
+/* Overlay */
+body {
+  font-family: "Cormorant Infant", serif;
+  font-weight: 700;
+  user-select: none;
+}
+
 /* Round Name */
 .round-name {
   position: absolute;
