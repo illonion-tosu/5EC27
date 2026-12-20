@@ -10,6 +10,7 @@ export function loadJsonp(url, { callbackParam = "callback", timeoutMs = 15000 }
         const callbackName = `__jsonp_${Date.now()}_${Math.random().toString(36).slice(2)}`
         const script = document.createElement("script")
         const requestUrl = new URL(url, window.location.href)
+        let timeout
         const cleanup = () => {
             clearTimeout(timeout)
             delete window[callbackName]
@@ -26,7 +27,7 @@ export function loadJsonp(url, { callbackParam = "callback", timeoutMs = 15000 }
             reject(new Error("JSONP request failed to load"))
         }
 
-        const timeout = setTimeout(() => {
+        timeout = setTimeout(() => {
             cleanup()
             reject(new Error("JSONP callback was not called"))
         }, timeoutMs)
