@@ -1,4 +1,4 @@
-import { findTeam, loadTeams } from "../_shared/core/data.js"
+import { getTeamFlagCode, getTeamSuffix, loadTeams } from "../_shared/core/data.js"
 import { loadLeagueData } from "../_shared/core/league-data.js"
 import { getFlagPath } from "../_shared/core/utils.js"
 
@@ -19,15 +19,6 @@ let standingsRequestId = 0
 // Display Value
 function displayValue(value) {
   return value === undefined || value === null || value === "" ? "-" : value
-}
-
-// Get Team Flag
-function getTeamFlagCode(teamName) {
-  const name = String(teamName ?? "").trim()
-  return (
-    findTeam(name)?.ISO3166Alpha2 ||
-    (/^[a-z]{2}$/i.test(name) ? name.toUpperCase() : "")
-  )
 }
 
 // Get Wins and Losses
@@ -59,14 +50,17 @@ function createTeamCell(row, team) {
   const label = String(displayValue(team.teamName))
 
   if (team.flagCode) {
+    const $teamLabel = $("<span>", { class: "standings-team-label" })
     const $flag = $("<img>", {
       class: "standings-team-flag",
       src: getFlagPath(team.flagCode),
       alt: `${label} flag`,
       title: label,
     })
-    $flag.on("error", () => $flag.replaceWith(document.createTextNode(label)))
-    $cell.append($flag)
+    $flag.on("error", () => $cell.text(label))
+    $teamLabel.append($flag)
+    if (team.suffix) $teamLabel.append($("<span>", { class: "standings-team-suffix", text: team.suffix }))
+    $cell.append($teamLabel)
   } else {
     $cell.text(label)
   }
@@ -164,10 +158,13 @@ async function loadGroupStandings(league) {
             throw new TypeError(`Invalid standings row in group ${group}.`)
           }
 
+          const teamLabel = row.acronym || row.team
+          const explicitSuffix = String(row.suffix || "").trim().toUpperCase()
           return {
             rank: row.rank ?? index + 1,
             teamName: row.team,
-            flagCode: getTeamFlagCode(row.team),
+            flagCode: getTeamFlagCode(teamLabel) || getTeamFlagCode(row.team),
+            suffix: /^[BC]$/.test(explicitSuffix) ? explicitSuffix : getTeamSuffix(teamLabel),
             wl: row.wl,
             pd: row.pd,
             seed: row.seed,

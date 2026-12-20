@@ -1,4 +1,4 @@
-import { loadTeams, findTeam } from "../_shared/core/data.js"
+import { loadTeams, getTeamFlagCode, getTeamAcronym } from "../_shared/core/data.js"
 import { loadLeagueData } from "../_shared/core/league-data.js"
 import { getFlagPath } from "../_shared/core/utils.js"
 
@@ -73,7 +73,7 @@ function formatMatchTime(timestamp) {
  * @returns {string} Country code
  */
 function getTeamAlpha2(teamName, fallbackFlag) {
-  return findTeam(teamName)?.ISO3166Alpha2 || fallbackFlag || ""
+  return getTeamFlagCode(teamName, fallbackFlag)
 }
 
 // Get Team Label
@@ -84,7 +84,7 @@ function getTeamAlpha2(teamName, fallbackFlag) {
  * @returns {string} Team label
  */
 function getTeamLabel(teamName, fallbackFlag) {
-  return getTeamAlpha2(teamName, fallbackFlag) || teamName || "TBD"
+  return getTeamAcronym(teamName, fallbackFlag) || "TBD"
 }
 
 // Get Winning Score

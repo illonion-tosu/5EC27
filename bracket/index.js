@@ -1,4 +1,4 @@
-import { loadTeams, findTeam } from "../_shared/core/data.js"
+import { loadTeams, getTeamFlagCode, getTeamAcronym } from "../_shared/core/data.js"
 import { loadLeagueData as loadLeagueRows } from "../_shared/core/league-data.js"
 import { getCookie, getFlagPath } from "../_shared/core/utils.js"
 
@@ -92,13 +92,14 @@ function setMatch(matchId, { team1 = "", team2 = "", score1 = "", score2 = "" } 
     const match = matchElements.get(Number(matchId))
     if (!match) return
 
-    const team1Data = findTeam(team1)
-    const team2Data = findTeam(team2)
-
-    match.$flags.eq(0).attr("src", team1 ? getFlagPath(team1Data?.ISO3166Alpha2) : "")
-    match.$flags.eq(1).attr("src", team2 ? getFlagPath(team2Data?.ISO3166Alpha2) : "")
-    match.$names.eq(0).text(team1Data?.ISO3166Alpha2 ?? "")
-    match.$names.eq(1).text(team2Data?.ISO3166Alpha2 ?? "")
+    const teams = [team1, team2]
+    teams.forEach((team, index) => {
+        const code = getTeamFlagCode(team)
+        const $flag = match.$flags.eq(index)
+        if (code) $flag.attr("src", getFlagPath(code)).show()
+        else $flag.removeAttr("src").hide()
+        match.$names.eq(index).text(getTeamAcronym(team))
+    })
     match.$scores.eq(0).text(score1)
     match.$scores.eq(1).text(score2)
 }
