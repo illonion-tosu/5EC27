@@ -6,9 +6,9 @@ import { getFlagPath } from "../_shared/core/utils.js"
 const REFRESH_INTERVAL = 60 * 1000
 const SCORE_STORAGE_KEY = "schedule-match-scores"
 const MAX_MATCHES_PER_LIST = 4
+const LEAGUES = ["major", "minor"]
 const BEST_OF_BY_ROUND = {
   "group stage": 9,
-  "goup stage": 9,
   "round of 16": 9,
   quarterfinals: 11,
   semifinals: 11,
@@ -28,6 +28,7 @@ const $upcomingMatches = $("#upcoming-matches")
 let visibleMatches = []
 let matchScores = {}
 let selectedMatchKey = ""
+const leagueMatches = { major: [], minor: [] }
 
 // Load Saved Scores
 try {
@@ -107,7 +108,9 @@ function getWinningScore(match) {
  * @returns {number} Match score
  */
 function getMatchScore(match, side) {
-  const savedScore = matchScores[match.key]?.[side]
+  const previousKey = JSON.stringify([match.time, match.red_team, match.blue_team, match.round])
+  const savedScore = matchScores[match.key]?.[side] ??
+    (match.league === "major" ? matchScores[previousKey]?.[side] : undefined)
   const initialScore = match[`${side}_point`] ?? match[`${side}_score`]
   const score = Number(savedScore ?? initialScore ?? 0)
   if (!Number.isSafeInteger(score) || score < 0) return 0
@@ -177,7 +180,7 @@ function createMatchRow(match) {
       .text(scores[team.side])
       .prop("hidden", false)
       .data("matchKey", match.key)
-      .attr({ role: "button", tabindex: 0, title: "Left-click to add a point; right-click to subtract" })
+      .attr({ role: "button", tabindex: 0 })
       .attr(
         "aria-label",
         `${getTeamLabel(team.name, team.flag)} score: ${scores[team.side]}${winningScore ? ` of ${winningScore} to win` : ""}. Left-click to add a point; right-click to subtract.`,
@@ -274,7 +277,7 @@ function displayMatch(match) {
     $flag.attr("aria-label", team.flag ? `${team.flag} flag` : "")
     $team.text(getTeamLabel(team.name, team.flag))
     $score.text(scores[team.side]).prop("hidden", false)
-      .attr({ role: "button", tabindex: 0, title: "Left-click to add a point; right-click to subtract" })
+      .attr({ role: "button", tabindex: 0 })
     const isWinner = winningScore !== null && scores[team.side] >= winningScore
     $box.toggleClass("win", isWinner)
     $team.toggleClass("win", isWinner)
@@ -286,7 +289,9 @@ function displayMatch(match) {
   })
 
   $roundName.text(match.round || "Match")
-  $comingUpTeams.text(`${match.red_team} vs. ${match.blue_team}`)
+  const displayName = name => String(name ?? "")
+    .replace(/^Russian Federation\b/i, "Russia")
+  $comingUpTeams.text(`${displayName(match.red_team)} vs. ${displayName(match.blue_team)}`)
 }
 
 // Select Match
@@ -396,24 +401,37 @@ function renderSchedule(matches) {
  */
 async function loadScheduleList(resetSavedScores = false) {
   try {
-    const matches = await loadLeagueData("major", "schedule")
+    const results = await Promise.allSettled(LEAGUES.map(async league => {
+      const matches = await loadLeagueData(league, "schedule")
+      if (!Array.isArray(matches)) throw new TypeError("Schedule data must be an array")
 
-    if (!Array.isArray(matches)) {
-      throw new TypeError("Schedule data must be an array")
+      const scheduledMatches = matches
+        .filter(match => match && typeof match === "object")
+        .map(match => ({
+          ...match,
+          league,
+          key: JSON.stringify([league, match.time, match.red_team, match.blue_team, match.round]),
+          time: Number(match.time),
+        }))
+        .filter(match => Number.isFinite(match.time) && match.time > 0)
+
+      if (matches.length > 0 && scheduledMatches.length === 0) {
+        throw new TypeError("Schedule data must include a positive match timestamp")
+      }
+      return scheduledMatches
+    }))
+
+    results.forEach((result, index) => {
+      const league = LEAGUES[index]
+      if (result.status === "fulfilled") leagueMatches[league] = result.value
+      else console.error(`Failed to load ${league} schedule:`, result.reason)
+    })
+    if (results.every(result => result.status === "rejected") &&
+      LEAGUES.every(league => leagueMatches[league].length === 0)) {
+      throw new Error("Both league schedules failed to load")
     }
 
-    const scheduledMatches = matches
-      .filter(match => match && typeof match === "object")
-      .map(match => ({
-        ...match,
-        key: JSON.stringify([match.time, match.red_team, match.blue_team, match.round]),
-        time: Number(match.time),
-      }))
-      .filter(match => Number.isFinite(match.time) && match.time > 0)
-
-    if (matches.length > 0 && !scheduledMatches.some(match => match.time > 0)) {
-      throw new TypeError("Schedule data must include a positive match timestamp")
-    }
+    const scheduledMatches = LEAGUES.flatMap(league => leagueMatches[league])
 
     if (resetSavedScores) {
       localStorage.removeItem(SCORE_STORAGE_KEY)
