@@ -1,7 +1,6 @@
 import { loadTeams, findTeam } from "../_shared/core/data.js"
+import { loadLeagueData as loadLeagueRows } from "../_shared/core/league-data.js"
 import { getCookie, getFlagPath } from "../_shared/core/utils.js"
-
-loadTeams()
 
 // The outgoing bracket fades out, then the incoming one fades in. Total transition = FADE_OUT_MS + FADE_IN_MS
 const FADE_OUT_MS = 500
@@ -39,13 +38,8 @@ const BRACKET_LAYOUT = {
  * @param {"major"|"minor"} league
  */
 async function loadLeagueData(league) {
-    const res = await fetch(league === "major" ?
-        "https://script.google.com/macros/s/AKfycbyyHaGAWbMahKLJTsM2kRTL2iXBw2fl37H5iPc4mGYY9XKdKef00UAc4rt9oXWWsUS5/exec" :
-        "https://script.google.com/macros/s/AKfycbymvHNpWW5lPuUffQCi022g-DX9K9JtRVulP7zF1DTzHQDcROVZpQdSPJ5dBGrRKjgn/exec",
-        { cache: "no-store" }
-    )
-    if (!res.ok) throw new Error(`Request failed: ${res.status}`)
-    const data = await res.json()
+    const data = await loadLeagueRows(league, "bracket")
+    if (!Array.isArray(data)) throw new TypeError("Bracket data must be an array")
     return data.filter(row => typeof row.round === "number")
 }
 
@@ -334,4 +328,6 @@ $holdSecondsInput.on("change", () => {
 
 // Start
 showView(VIEWS[0])
-setLeague(settings.league)
+loadTeams()
+    .catch(error => console.error("Failed to load teams", error))
+    .finally(() => setLeague(settings.league))

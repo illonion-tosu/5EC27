@@ -1,7 +1,6 @@
 import { loadTeams, findTeam } from "../_shared/core/data.js"
+import { loadLeagueData } from "../_shared/core/league-data.js"
 import { getFlagPath } from "../_shared/core/utils.js"
-
-loadTeams()
 
 // Constants
 const REFRESH_INTERVAL = 60 * 1000
@@ -397,9 +396,7 @@ function renderSchedule(matches) {
  */
 async function loadScheduleList(resetSavedScores = false) {
   try {
-    const response = await fetch("https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSpVeUOgWjaU35w50VVeUZC-XaBpGu2g5wI8cSKYpiiYYmGttLlQcvQkXpGL60Kvcg5hLzkBeWtIWYlphTxPVniE5QW6I-hKOSz8a0ygjExbjn0Gbt3VOCEFOcPvb4LCz7SQRnVGNzmbvvZc8GaBFl9oVpx1wPbpCFIdCGpq8iqnjibRj9EXCg3Yb01Iq-FM9q9GYHB_DxYOK25qV4nSnveQYRf76LgQ49hcQAXHOOBD9QElYyWQm_P103A39Zk8e8gveOcGxjVVe8fT4-eAry75Qtqrg&lib=MNMMBfhWrpIwG2KiL1Y_qr7n_u9v4y-7z", { cache: "no-store" })
-    if (!response.ok) throw new Error(`Request failed: ${response.status}`)
-    const matches = await response.json()
+    const matches = await loadLeagueData("major", "schedule")
 
     if (!Array.isArray(matches)) {
       throw new TypeError("Schedule data must be an array")
@@ -475,5 +472,7 @@ scoreContainers.forEach($container => {
 })
 
 $refreshButton.on("click", () => loadScheduleList(true))
-loadScheduleList()
+loadTeams()
+  .catch(error => console.error("Failed to load teams", error))
+  .finally(() => loadScheduleList())
 window.setInterval(loadScheduleList, REFRESH_INTERVAL)
