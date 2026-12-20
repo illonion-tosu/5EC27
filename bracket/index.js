@@ -9,6 +9,22 @@ const DEFAULT_HOLD_SECONDS = 15
 const VIEWS = ["upper", "lower"]
 const LEAGUES = ["major", "minor"]
 
+const BEST_OF_BY_ROUND = {
+    "round-of-16": 9,
+    quarterfinals: 11,
+    semifinals: 11,
+    finals: 13,
+    grandfinals: 13,
+    "lower-bracket-finals": 13,
+}
+
+function getWinningScore(round) {
+    const key = Object.keys(BEST_OF_BY_ROUND).find(name =>
+        round === name || round.startsWith(`${name}-`)
+    )
+    return key ? Math.ceil(BEST_OF_BY_ROUND[key] / 2) : null
+}
+
 /**
  * Each round is the CSS class that positions it (see style.css)
  * and the match IDs in it, from top to bottom.
@@ -48,11 +64,12 @@ const matchElements = new Map()
 /**
  * Creates a match container and registers its elements against the match ID
  * @param {number} matchId
+ * @param {string} round
  * @returns {$element} Match container
  */
-function createMatch(matchId) {
+function createMatch(matchId, round) {
     const createTeam = teamNumber => $("<div>", { class: `team-container team-${teamNumber}-container` }).append(
-        $("<div>", { class: "team-left-information"}).append(
+        $("<div>", { class: "team-left-information" }).append(
             $("<img>", { class: "team-flag", src: "" }),
             $("<div>", { class: "team-name" }),
         ),
@@ -66,6 +83,7 @@ function createMatch(matchId) {
     )
 
     matchElements.set(matchId, {
+        winningScore: getWinningScore(round),
         $names: $match.find(".team-name"),
         $scores: $match.find(".team-score"),
         $flags: $match.find(".team-flag")
@@ -77,7 +95,7 @@ function createMatch(matchId) {
 for (const [view, rounds] of Object.entries(BRACKET_LAYOUT)) {
     const $view = $(`.bracket-view[data-bracket="${view}"]`)
     for (const { round, matchIds } of rounds) {
-        $view.append($("<div>", { class: `bracket-round ${round}` }).append(matchIds.map(createMatch)))
+        $view.append($("<div>", { class: `bracket-round ${round}` }).append(matchIds.map(id => createMatch(id, round))))
     }
 }
 
@@ -100,8 +118,12 @@ function setMatch(matchId, { team1 = "", team2 = "", score1 = "", score2 = "" } 
         else $flag.removeAttr("src").hide()
         match.$names.eq(index).text(getTeamAcronym(team))
     })
-    match.$scores.eq(0).text(score1)
-    match.$scores.eq(1).text(score2)
+    const scores = [score1, score2]
+    scores.forEach((score, index) => {
+        const value = Number(score)
+        const isWinner = match.winningScore !== null && Number.isInteger(value) && value >= match.winningScore
+        match.$scores.eq(index).text(score).toggleClass("win", isWinner)
+    })
 }
 
 /**
