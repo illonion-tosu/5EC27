@@ -92,13 +92,13 @@ body {
 .player-names {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   width: 250px;
+  gap: 5px;
 }
 
 /* Player Name */
 .player-name {
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   color: var(--delicate-gold);
   max-width: 250px;
   white-space: nowrap;
