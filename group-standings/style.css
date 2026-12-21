@@ -66,6 +66,17 @@ body {
   vertical-align: middle;
 }
 
+.standings-team-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.standings-team-suffix {
+  font-weight: bold;
+}
+
 .standings-table tbody tr:nth-child(odd) {
   background-color: var(--dark-claret);
 }

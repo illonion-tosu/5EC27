@@ -1,4 +1,5 @@
-import { findTeam, loadTeams } from "../_shared/core/data.js"
+import { getTeamFlagCode, getTeamSuffix, loadTeams } from "../_shared/core/data.js"
+import { loadLeagueData } from "../_shared/core/league-data.js"
 import { getFlagPath } from "../_shared/core/utils.js"
 
 // Constants
@@ -18,15 +19,6 @@ let standingsRequestId = 0
 // Display Value
 function displayValue(value) {
   return value === undefined || value === null || value === "" ? "-" : value
-}
-
-// Get Team Flag
-function getTeamFlagCode(teamName) {
-  const name = String(teamName ?? "").trim()
-  return (
-    findTeam(name)?.ISO3166Alpha2 ||
-    (/^[a-z]{2}$/i.test(name) ? name.toUpperCase() : "")
-  )
 }
 
 // Get Wins and Losses
@@ -58,14 +50,17 @@ function createTeamCell(row, team) {
   const label = String(displayValue(team.teamName))
 
   if (team.flagCode) {
+    const $teamLabel = $("<span>", { class: "standings-team-label" })
     const $flag = $("<img>", {
       class: "standings-team-flag",
       src: getFlagPath(team.flagCode),
       alt: `${label} flag`,
       title: label,
     })
-    $flag.on("error", () => $flag.replaceWith(document.createTextNode(label)))
-    $cell.append($flag)
+    $flag.on("error", () => $cell.text(label))
+    $teamLabel.append($flag)
+    if (team.suffix) $teamLabel.append($("<span>", { class: "standings-team-suffix", text: team.suffix }))
+    $cell.append($teamLabel)
   } else {
     $cell.text(label)
   }
@@ -141,18 +136,10 @@ async function loadGroupStandings(league) {
     throw new TypeError(`Unsupported league "${league}".`)
   }
 
-  const [, response] = await Promise.all([
+  const [, data] = await Promise.all([
     loadTeams(),
-    fetch(
-      league === "major"
-        ? "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSnmt7MrY5RjIEnLvSRC8eS-c7XcH0IzuoH4cyyGujeuLnX_ile_dboALLCoqX0NIqgiAzpIiapyjjnSni8ssATokvWiu0tw8l_dQXEa7ZF8fTR6As3pzdBSp8H_Zy6xd8SpaGcvfMNiSOLo3y7QQl58HJr_xwQbfwqZ0pCGqgkmUMIEQ-UfPOn8j-5PrUm8tz9hayjGyzBJMprJ4kD4UMHx8lF-yIDU8gzXFp3bEgNhtiK-OCmCS6DQ32zm5bd0C_GBZX7Rqr2yAS6g3xWl5DwzeNVeu_0HMcCLgY8&lib=MNMMBfhWrpIwG2KiL1Y_qr7n_u9v4y-7z"
-        : "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnRvsZcJr8oE8N9HpDTuFUfo-vvV6usHAUnJbobIwBGyDvKy60oGBgb8T7oOujnTHd78VbCpGFD40sleyOn9V3MKKbVlnUQwCRurjUKvVcXf8gthZfiqLyPiW3FY8VIj4-fRlLWDAEKPzjqyWA3dfl_cgi4MIW_3lrV6b6dSXLNjgWij6OTcpk5MpxJfuU_u4MPtg3JcaJwDe9DCdZA2IMdnt--iBf0VmU5g1D_DwOOTSEJjdDHVjR0TDO3KN0u7yVRN5FcxmRS_x67fgqUdYgtcnRg6oqQEp7KyWjy9&lib=MCuSRlI0cLVt0OxKezUN9Wrn_u9v4y-7z",
-      { cache: "no-store" },
-    ),
+    loadLeagueData(league, "groups"),
   ])
-  if (!response.ok) throw new Error(`Request failed: ${response.status}`)
-
-  const data = await response.json()
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     throw new TypeError("Group standings data must be an object.")
   }
@@ -171,10 +158,13 @@ async function loadGroupStandings(league) {
             throw new TypeError(`Invalid standings row in group ${group}.`)
           }
 
+          const teamLabel = row.acronym || row.team
+          const explicitSuffix = String(row.suffix || "").trim().toUpperCase()
           return {
             rank: row.rank ?? index + 1,
             teamName: row.team,
-            flagCode: getTeamFlagCode(row.team),
+            flagCode: getTeamFlagCode(teamLabel) || getTeamFlagCode(row.team),
+            suffix: /^[BC]$/.test(explicitSuffix) ? explicitSuffix : getTeamSuffix(teamLabel),
             wl: row.wl,
             pd: row.pd,
             seed: row.seed,

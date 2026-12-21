@@ -173,6 +173,11 @@ body {
   background-color: #a90d42;
 }
 
+.team-score.win {
+  background-color: var(--delicate-gold);
+  color: var(--dark-claret);
+}
+
 /* Match Number */
 .match-number {
   --dimension: 50px;

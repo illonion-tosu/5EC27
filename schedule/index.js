@@ -1,15 +1,14 @@
-import { loadTeams, findTeam } from "../_shared/core/data.js"
+import { loadTeams, getTeamFlagCode, getTeamAcronym } from "../_shared/core/data.js"
+import { loadLeagueData } from "../_shared/core/league-data.js"
 import { getFlagPath } from "../_shared/core/utils.js"
-
-loadTeams()
 
 // Constants
 const REFRESH_INTERVAL = 60 * 1000
 const SCORE_STORAGE_KEY = "schedule-match-scores"
 const MAX_MATCHES_PER_LIST = 4
+const LEAGUES = ["major", "minor"]
 const BEST_OF_BY_ROUND = {
   "group stage": 9,
-  "goup stage": 9,
   "round of 16": 9,
   quarterfinals: 11,
   semifinals: 11,
@@ -29,6 +28,7 @@ const $upcomingMatches = $("#upcoming-matches")
 let visibleMatches = []
 let matchScores = {}
 let selectedMatchKey = ""
+const leagueMatches = { major: [], minor: [] }
 
 // Load Saved Scores
 try {
@@ -74,7 +74,7 @@ function formatMatchTime(timestamp) {
  * @returns {string} Country code
  */
 function getTeamAlpha2(teamName, fallbackFlag) {
-  return findTeam(teamName)?.ISO3166Alpha2 || fallbackFlag || ""
+  return getTeamFlagCode(teamName, fallbackFlag)
 }
 
 // Get Team Label
@@ -85,7 +85,7 @@ function getTeamAlpha2(teamName, fallbackFlag) {
  * @returns {string} Team label
  */
 function getTeamLabel(teamName, fallbackFlag) {
-  return getTeamAlpha2(teamName, fallbackFlag) || teamName || "TBD"
+  return getTeamAcronym(teamName, fallbackFlag) || "TBD"
 }
 
 // Get Winning Score
@@ -108,7 +108,9 @@ function getWinningScore(match) {
  * @returns {number} Match score
  */
 function getMatchScore(match, side) {
-  const savedScore = matchScores[match.key]?.[side]
+  const previousKey = JSON.stringify([match.time, match.red_team, match.blue_team, match.round])
+  const savedScore = matchScores[match.key]?.[side] ??
+    (match.league === "major" ? matchScores[previousKey]?.[side] : undefined)
   const initialScore = match[`${side}_point`] ?? match[`${side}_score`]
   const score = Number(savedScore ?? initialScore ?? 0)
   if (!Number.isSafeInteger(score) || score < 0) return 0
@@ -178,7 +180,7 @@ function createMatchRow(match) {
       .text(scores[team.side])
       .prop("hidden", false)
       .data("matchKey", match.key)
-      .attr({ role: "button", tabindex: 0, title: "Left-click to add a point; right-click to subtract" })
+      .attr({ role: "button", tabindex: 0 })
       .attr(
         "aria-label",
         `${getTeamLabel(team.name, team.flag)} score: ${scores[team.side]}${winningScore ? ` of ${winningScore} to win` : ""}. Left-click to add a point; right-click to subtract.`,
@@ -275,7 +277,7 @@ function displayMatch(match) {
     $flag.attr("aria-label", team.flag ? `${team.flag} flag` : "")
     $team.text(getTeamLabel(team.name, team.flag))
     $score.text(scores[team.side]).prop("hidden", false)
-      .attr({ role: "button", tabindex: 0, title: "Left-click to add a point; right-click to subtract" })
+      .attr({ role: "button", tabindex: 0 })
     const isWinner = winningScore !== null && scores[team.side] >= winningScore
     $box.toggleClass("win", isWinner)
     $team.toggleClass("win", isWinner)
@@ -287,7 +289,9 @@ function displayMatch(match) {
   })
 
   $roundName.text(match.round || "Match")
-  $comingUpTeams.text(`${match.red_team} vs. ${match.blue_team}`)
+  const displayName = name => String(name ?? "")
+    .replace(/^Russian Federation\b/i, "Russia")
+  $comingUpTeams.text(`${displayName(match.red_team)} vs. ${displayName(match.blue_team)}`)
 }
 
 // Select Match
@@ -397,26 +401,37 @@ function renderSchedule(matches) {
  */
 async function loadScheduleList(resetSavedScores = false) {
   try {
-    const response = await fetch("https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSpVeUOgWjaU35w50VVeUZC-XaBpGu2g5wI8cSKYpiiYYmGttLlQcvQkXpGL60Kvcg5hLzkBeWtIWYlphTxPVniE5QW6I-hKOSz8a0ygjExbjn0Gbt3VOCEFOcPvb4LCz7SQRnVGNzmbvvZc8GaBFl9oVpx1wPbpCFIdCGpq8iqnjibRj9EXCg3Yb01Iq-FM9q9GYHB_DxYOK25qV4nSnveQYRf76LgQ49hcQAXHOOBD9QElYyWQm_P103A39Zk8e8gveOcGxjVVe8fT4-eAry75Qtqrg&lib=MNMMBfhWrpIwG2KiL1Y_qr7n_u9v4y-7z", { cache: "no-store" })
-    if (!response.ok) throw new Error(`Request failed: ${response.status}`)
-    const matches = await response.json()
+    const results = await Promise.allSettled(LEAGUES.map(async league => {
+      const matches = await loadLeagueData(league, "schedule")
+      if (!Array.isArray(matches)) throw new TypeError("Schedule data must be an array")
 
-    if (!Array.isArray(matches)) {
-      throw new TypeError("Schedule data must be an array")
+      const scheduledMatches = matches
+        .filter(match => match && typeof match === "object")
+        .map(match => ({
+          ...match,
+          league,
+          key: JSON.stringify([league, match.time, match.red_team, match.blue_team, match.round]),
+          time: Number(match.time),
+        }))
+        .filter(match => Number.isFinite(match.time) && match.time > 0)
+
+      if (matches.length > 0 && scheduledMatches.length === 0) {
+        throw new TypeError("Schedule data must include a positive match timestamp")
+      }
+      return scheduledMatches
+    }))
+
+    results.forEach((result, index) => {
+      const league = LEAGUES[index]
+      if (result.status === "fulfilled") leagueMatches[league] = result.value
+      else console.error(`Failed to load ${league} schedule:`, result.reason)
+    })
+    if (results.every(result => result.status === "rejected") &&
+      LEAGUES.every(league => leagueMatches[league].length === 0)) {
+      throw new Error("Both league schedules failed to load")
     }
 
-    const scheduledMatches = matches
-      .filter(match => match && typeof match === "object")
-      .map(match => ({
-        ...match,
-        key: JSON.stringify([match.time, match.red_team, match.blue_team, match.round]),
-        time: Number(match.time),
-      }))
-      .filter(match => Number.isFinite(match.time) && match.time > 0)
-
-    if (matches.length > 0 && !scheduledMatches.some(match => match.time > 0)) {
-      throw new TypeError("Schedule data must include a positive match timestamp")
-    }
+    const scheduledMatches = LEAGUES.flatMap(league => leagueMatches[league])
 
     if (resetSavedScores) {
       localStorage.removeItem(SCORE_STORAGE_KEY)
@@ -475,5 +490,7 @@ scoreContainers.forEach($container => {
 })
 
 $refreshButton.on("click", () => loadScheduleList(true))
-loadScheduleList()
+loadTeams()
+  .catch(error => console.error("Failed to load teams", error))
+  .finally(() => loadScheduleList())
 window.setInterval(loadScheduleList, REFRESH_INTERVAL)

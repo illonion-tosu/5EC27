@@ -1,1149 +1,2396 @@
 [
-    {
-        "teamName": "MaA",
-        "ISO3166Alpha2": "AU",
-        "seed": 2,
-        "player1": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player2": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player3": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player4": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player5": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player6": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player7": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player8": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        }
+  {
+    "teamName": "Austria",
+    "ISO3166Alpha2": "AT",
+    "acronym": "AT",
+    "seed": 0,
+    "player1": {
+      "id": 18775526,
+      "name": "studya"
     },
-    {
-        "teamName": "MaB",
-        "ISO3166Alpha2": "BE",
-        "seed": 3,
-        "player1": {
-            "id": 7078544,
-            "name": "Hanori"
-        },
-        "player2": {
-            "id": 3168085,
-            "name": "Fblade"
-        },
-        "player3": {
-            "id": 7078544,
-            "name": "Hanori"
-        },
-        "player4": {
-            "id": 3168085,
-            "name": "Fblade"
-        },
-        "player5": {
-            "id": 7078544,
-            "name": "Hanori"
-        },
-        "player6": {
-            "id": 3168085,
-            "name": "Fblade"
-        },
-        "player7": {
-            "id": 7078544,
-            "name": "Hanori"
-        },
-        "player8": {
-            "id": 3168085,
-            "name": "Fblade"
-        }
+    "player2": {
+      "id": 33636314,
+      "name": "StoneyTi"
     },
-    {
-        "teamName": "MaC",
-        "ISO3166Alpha2": "BR",
-        "seed": 4,
-        "player1": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player2": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player3": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player4": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player5": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player6": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player7": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player8": {
-            "id": 4277702,
-            "name": "Mystia"
-        }
+    "player3": {
+      "id": 11688893,
+      "name": "hakashii"
     },
-    {
-        "teamName": "MaD",
-        "ISO3166Alpha2": "CA",
-        "seed": 5,
-        "player1": {
-            "id": 5425046,
-            "name": "Vespirit"
-        },
-        "player2": {
-            "id": 3737401,
-            "name": "neuro"
-        },
-        "player3": {
-            "id": 5425046,
-            "name": "Vespirit"
-        },
-        "player4": {
-            "id": 3737401,
-            "name": "neuro"
-        },
-        "player5": {
-            "id": 5425046,
-            "name": "Vespirit"
-        },
-        "player6": {
-            "id": 3737401,
-            "name": "neuro"
-        },
-        "player7": {
-            "id": 5425046,
-            "name": "Vespirit"
-        },
-        "player8": {
-            "id": 3737401,
-            "name": "neuro"
-        }
+    "player4": {
+      "id": 13738564,
+      "name": "VoiceOfF0X"
     },
-    {
-        "teamName": "MaE",
-        "ISO3166Alpha2": "CL",
-        "seed": 6,
-        "player1": {
-            "id": 5386106,
-            "name": "Deruz"
-        },
-        "player2": {
-            "id": 5386106,
-            "name": "Deruz"
-        },
-        "player3": {
-            "id": 5386106,
-            "name": "Deruz"
-        },
-        "player4": {
-            "id": 5386106,
-            "name": "Deruz"
-        },
-        "player5": {
-            "id": 5386106,
-            "name": "Deruz"
-        },
-        "player6": {
-            "id": 5386106,
-            "name": "Deruz"
-        },
-        "player7": {
-            "id": 5386106,
-            "name": "Deruz"
-        },
-        "player8": {
-            "id": 5386106,
-            "name": "Deruz"
-        }
+    "player5": {
+      "id": 1009285,
+      "name": "gadse"
     },
-    {
-        "teamName": "MaF",
-        "ISO3166Alpha2": "CN",
-        "seed": 7,
-        "player1": {
-            "id": 7025429,
-            "name": "MyAngelMiku"
-        },
-        "player2": {
-            "id": 1646397,
-            "name": "Crystal"
-        },
-        "player3": {
-            "id": 7025429,
-            "name": "MyAngelMiku"
-        },
-        "player4": {
-            "id": 1646397,
-            "name": "Crystal"
-        },
-        "player5": {
-            "id": 7025429,
-            "name": "MyAngelMiku"
-        },
-        "player6": {
-            "id": 1646397,
-            "name": "Crystal"
-        },
-        "player7": {
-            "id": 7025429,
-            "name": "MyAngelMiku"
-        },
-        "player8": {
-            "id": 1646397,
-            "name": "Crystal"
-        }
+    "player6": {
+      "id": 14876629,
+      "name": "NichtNinjaa"
     },
-    {
-        "teamName": "MaG",
-        "ISO3166Alpha2": "FI",
-        "seed": 8,
-        "player1": {
-            "id": 8952423,
-            "name": "kareh"
-        },
-        "player2": {
-            "id": 6796557,
-            "name": "Samoyed"
-        },
-        "player3": {
-            "id": 8952423,
-            "name": "kareh"
-        },
-        "player4": {
-            "id": 6796557,
-            "name": "Samoyed"
-        },
-        "player5": {
-            "id": 8952423,
-            "name": "kareh"
-        },
-        "player6": {
-            "id": 6796557,
-            "name": "Samoyed"
-        },
-        "player7": {
-            "id": 8952423,
-            "name": "kareh"
-        },
-        "player8": {
-            "id": 6796557,
-            "name": "Samoyed"
-        }
+    "player7": {
+      "id": 28972960,
+      "name": "zynua"
     },
-    {
-        "teamName": "MaH",
-        "ISO3166Alpha2": "FR",
-        "seed": 9,
-        "player1": {
-            "id": 8596325,
-            "name": "Goraniix"
-        },
-        "player2": {
-            "id": 8596325,
-            "name": "Goraniix"
-        },
-        "player3": {
-            "id": 8596325,
-            "name": "Goraniix"
-        },
-        "player4": {
-            "id": 8596325,
-            "name": "Goraniix"
-        },
-        "player5": {
-            "id": 8596325,
-            "name": "Goraniix"
-        },
-        "player6": {
-            "id": 8596325,
-            "name": "Goraniix"
-        },
-        "player7": {
-            "id": 8596325,
-            "name": "Goraniix"
-        },
-        "player8": {
-            "id": 8596325,
-            "name": "Goraniix"
-        }
-    },
-    {
-        "teamName": "MaI",
-        "ISO3166Alpha2": "DE",
-        "seed": 10,
-        "player1": {
-            "id": 1874761,
-            "name": "hallowatcher"
-        },
-        "player2": {
-            "id": 8260206,
-            "name": "cocona"
-        },
-        "player3": {
-            "id": 1874761,
-            "name": "hallowatcher"
-        },
-        "player4": {
-            "id": 8260206,
-            "name": "cocona"
-        },
-        "player5": {
-            "id": 1874761,
-            "name": "hallowatcher"
-        },
-        "player6": {
-            "id": 8260206,
-            "name": "cocona"
-        },
-        "player7": {
-            "id": 1874761,
-            "name": "hallowatcher"
-        },
-        "player8": {
-            "id": 8260206,
-            "name": "cocona"
-        }
-    },
-    {
-        "teamName": "MaJ",
-        "ISO3166Alpha2": "HK",
-        "seed": 11,
-        "player1": {
-            "id": 126144,
-            "name": "DenierNezzar"
-        },
-        "player2": {
-            "id": 126144,
-            "name": "DenierNezzar"
-        },
-        "player3": {
-            "id": 126144,
-            "name": "DenierNezzar"
-        },
-        "player4": {
-            "id": 126144,
-            "name": "DenierNezzar"
-        },
-        "player5": {
-            "id": 126144,
-            "name": "DenierNezzar"
-        },
-        "player6": {
-            "id": 126144,
-            "name": "DenierNezzar"
-        },
-        "player7": {
-            "id": 126144,
-            "name": "DenierNezzar"
-        },
-        "player8": {
-            "id": 126144,
-            "name": "DenierNezzar"
-        }
-    },
-    {
-        "teamName": "MaK",
-        "ISO3166Alpha2": "ID",
-        "seed": 12,
-        "player1": {
-            "id": 4750008,
-            "name": "Skydiver"
-        },
-        "player2": {
-            "id": 6437601,
-            "name": "LoidKun"
-        },
-        "player3": {
-            "id": 4750008,
-            "name": "Skydiver"
-        },
-        "player4": {
-            "id": 6437601,
-            "name": "LoidKun"
-        },
-        "player5": {
-            "id": 4750008,
-            "name": "Skydiver"
-        },
-        "player6": {
-            "id": 6437601,
-            "name": "LoidKun"
-        },
-        "player7": {
-            "id": 4750008,
-            "name": "Skydiver"
-        },
-        "player8": {
-            "id": 6437601,
-            "name": "LoidKun"
-        }
-    },
-    {
-        "teamName": "MaL",
-        "ISO3166Alpha2": "IT",
-        "seed": 13,
-        "player1": {
-            "id": 10554981,
-            "name": "Gigen"
-        },
-        "player2": {
-            "id": 10554981,
-            "name": "Gigen"
-        },
-        "player3": {
-            "id": 10554981,
-            "name": "Gigen"
-        },
-        "player4": {
-            "id": 10554981,
-            "name": "Gigen"
-        },
-        "player5": {
-            "id": 10554981,
-            "name": "Gigen"
-        },
-        "player6": {
-            "id": 10554981,
-            "name": "Gigen"
-        },
-        "player7": {
-            "id": 10554981,
-            "name": "Gigen"
-        },
-        "player8": {
-            "id": 10554981,
-            "name": "Gigen"
-        }
-    },
-    {
-        "teamName": "MaM",
-        "ISO3166Alpha2": "NL",
-        "seed": 14,
-        "player1": {
-            "id": 9930215,
-            "name": "Turbotondel"
-        },
-        "player2": {
-            "id": 9930215,
-            "name": "Turbotondel"
-        },
-        "player3": {
-            "id": 9930215,
-            "name": "Turbotondel"
-        },
-        "player4": {
-            "id": 9930215,
-            "name": "Turbotondel"
-        },
-        "player5": {
-            "id": 9930215,
-            "name": "Turbotondel"
-        },
-        "player6": {
-            "id": 9930215,
-            "name": "Turbotondel"
-        },
-        "player7": {
-            "id": 9930215,
-            "name": "Turbotondel"
-        },
-        "player8": {
-            "id": 9930215,
-            "name": "Turbotondel"
-        }
-    },
-    {
-        "teamName": "MaN",
-        "ISO3166Alpha2": "NZ",
-        "seed": 15,
-        "player1": {
-            "id": 6600930,
-            "name": "Zoomer"
-        },
-        "player2": {
-            "id": 2523703,
-            "name": "Feyyy"
-        },
-        "player3": {
-            "id": 6600930,
-            "name": "Zoomer"
-        },
-        "player4": {
-            "id": 2523703,
-            "name": "Feyyy"
-        },
-        "player5": {
-            "id": 6600930,
-            "name": "Zoomer"
-        },
-        "player6": {
-            "id": 2523703,
-            "name": "Feyyy"
-        },
-        "player7": {
-            "id": 6600930,
-            "name": "Zoomer"
-        },
-        "player8": {
-            "id": 2523703,
-            "name": "Feyyy"
-        }
-    },
-    {
-        "teamName": "MaO",
-        "ISO3166Alpha2": "NO",
-        "seed": 16,
-        "player1": {
-            "id": 5779181,
-            "name": "gilmat"
-        },
-        "player2": {
-            "id": 5779181,
-            "name": "gilmat"
-        },
-        "player3": {
-            "id": 5779181,
-            "name": "gilmat"
-        },
-        "player4": {
-            "id": 5779181,
-            "name": "gilmat"
-        },
-        "player5": {
-            "id": 5779181,
-            "name": "gilmat"
-        },
-        "player6": {
-            "id": 5779181,
-            "name": "gilmat"
-        },
-        "player7": {
-            "id": 5779181,
-            "name": "gilmat"
-        },
-        "player8": {
-            "id": 5779181,
-            "name": "gilmat"
-        }
-    },
-    {
-        "teamName": "MaP",
-        "ISO3166Alpha2": "PL",
-        "seed": 17,
-        "player1": {
-            "id": 6404027,
-            "name": "Bartek22830"
-        },
-        "player2": {
-            "id": 3543130,
-            "name": "twoj stary"
-        },
-        "player3": {
-            "id": 6404027,
-            "name": "Bartek22830"
-        },
-        "player4": {
-            "id": 3543130,
-            "name": "twoj stary"
-        },
-        "player5": {
-            "id": 6404027,
-            "name": "Bartek22830"
-        },
-        "player6": {
-            "id": 3543130,
-            "name": "twoj stary"
-        },
-        "player7": {
-            "id": 6404027,
-            "name": "Bartek22830"
-        },
-        "player8": {
-            "id": 3543130,
-            "name": "twoj stary"
-        }
-    },
-    {
-        "teamName": "MiA",
-        "ISO3166Alpha2": "RU",
-        "seed": 18,
-        "player1": {
-            "id": 8374130,
-            "name": "Sadotaku"
-        },
-        "player2": {
-            "id": 8374130,
-            "name": "Sadotaku"
-        },
-        "player3": {
-            "id": 8374130,
-            "name": "Sadotaku"
-        },
-        "player4": {
-            "id": 8374130,
-            "name": "Sadotaku"
-        },
-        "player5": {
-            "id": 8374130,
-            "name": "Sadotaku"
-        },
-        "player6": {
-            "id": 8374130,
-            "name": "Sadotaku"
-        },
-        "player7": {
-            "id": 8374130,
-            "name": "Sadotaku"
-        },
-        "player8": {
-            "id": 8374130,
-            "name": "Sadotaku"
-        }
-    },
-    {
-        "teamName": "MiB",
-        "ISO3166Alpha2": "SG",
-        "seed": 19,
-        "player1": {
-            "id": 2312106,
-            "name": "GSBlank"
-        },
-        "player2": {
-            "id": 7537133,
-            "name": "youi"
-        },
-        "player3": {
-            "id": 2312106,
-            "name": "GSBlank"
-        },
-        "player4": {
-            "id": 7537133,
-            "name": "youi"
-        },
-        "player5": {
-            "id": 2312106,
-            "name": "GSBlank"
-        },
-        "player6": {
-            "id": 7537133,
-            "name": "youi"
-        },
-        "player7": {
-            "id": 2312106,
-            "name": "GSBlank"
-        },
-        "player8": {
-            "id": 7537133,
-            "name": "youi"
-        }
-    },
-    {
-        "teamName": "MiC",
-        "ISO3166Alpha2": "SK",
-        "seed": 20,
-        "player1": {
-            "id": 8847379,
-            "name": "SneakY NickY"
-        },
-        "player2": {
-            "id": 8847379,
-            "name": "SneakY NickY"
-        },
-        "player3": {
-            "id": 8847379,
-            "name": "SneakY NickY"
-        },
-        "player4": {
-            "id": 8847379,
-            "name": "SneakY NickY"
-        },
-        "player5": {
-            "id": 8847379,
-            "name": "SneakY NickY"
-        },
-        "player6": {
-            "id": 8847379,
-            "name": "SneakY NickY"
-        },
-        "player7": {
-            "id": 8847379,
-            "name": "SneakY NickY"
-        },
-        "player8": {
-            "id": 8847379,
-            "name": "SneakY NickY"
-        }
-    },
-    {
-        "teamName": "MiD",
-        "ISO3166Alpha2": "KR",
-        "seed": 21,
-        "player1": {
-            "id": 13211236,
-            "name": "VarvalianFanboy"
-        },
-        "player2": {
-            "id": 13211236,
-            "name": "VarvalianFanboy"
-        },
-        "player3": {
-            "id": 13211236,
-            "name": "VarvalianFanboy"
-        },
-        "player4": {
-            "id": 13211236,
-            "name": "VarvalianFanboy"
-        },
-        "player5": {
-            "id": 13211236,
-            "name": "VarvalianFanboy"
-        },
-        "player6": {
-            "id": 13211236,
-            "name": "VarvalianFanboy"
-        },
-        "player7": {
-            "id": 13211236,
-            "name": "VarvalianFanboy"
-        },
-        "player8": {
-            "id": 13211236,
-            "name": "VarvalianFanboy"
-        }
-    },
-    {
-        "teamName": "MiE",
-        "ISO3166Alpha2": "ES",
-        "seed": 22,
-        "player1": {
-            "id": 6462387,
-            "name": "Frosiito"
-        },
-        "player2": {
-            "id": 9582556,
-            "name": "RivenXLukario"
-        },
-        "player3": {
-            "id": 6462387,
-            "name": "Frosiito"
-        },
-        "player4": {
-            "id": 9582556,
-            "name": "RivenXLukario"
-        },
-        "player5": {
-            "id": 6462387,
-            "name": "Frosiito"
-        },
-        "player6": {
-            "id": 9582556,
-            "name": "RivenXLukario"
-        },
-        "player7": {
-            "id": 6462387,
-            "name": "Frosiito"
-        },
-        "player8": {
-            "id": 9582556,
-            "name": "RivenXLukario"
-        }
-    },
-    {
-        "teamName": "MiF",
-        "ISO3166Alpha2": "SE",
-        "seed": 23,
-        "player1": {
-            "id": 8335950,
-            "name": "Reedkatt"
-        },
-        "player2": {
-            "id": 8335950,
-            "name": "Reedkatt"
-        },
-        "player3": {
-            "id": 8335950,
-            "name": "Reedkatt"
-        },
-        "player4": {
-            "id": 8335950,
-            "name": "Reedkatt"
-        },
-        "player5": {
-            "id": 8335950,
-            "name": "Reedkatt"
-        },
-        "player6": {
-            "id": 8335950,
-            "name": "Reedkatt"
-        },
-        "player7": {
-            "id": 8335950,
-            "name": "Reedkatt"
-        },
-        "player8": {
-            "id": 8335950,
-            "name": "Reedkatt"
-        }
-    },
-    {
-        "teamName": "MiG",
-        "ISO3166Alpha2": "TW",
-        "seed": 24,
-        "player1": {
-            "id": 959763,
-            "name": "Flask"
-        },
-        "player2": {
-            "id": 5155973,
-            "name": "Rizer"
-        },
-        "player3": {
-            "id": 959763,
-            "name": "Flask"
-        },
-        "player4": {
-            "id": 5155973,
-            "name": "Rizer"
-        },
-        "player5": {
-            "id": 959763,
-            "name": "Flask"
-        },
-        "player6": {
-            "id": 5155973,
-            "name": "Rizer"
-        },
-        "player7": {
-            "id": 959763,
-            "name": "Flask"
-        },
-        "player8": {
-            "id": 5155973,
-            "name": "Rizer"
-        }
-    },
-    {
-        "teamName": "MiH",
-        "ISO3166Alpha2": "TR",
-        "seed": 25,
-        "player1": {
-            "id": 8007528,
-            "name": "Raikouhou"
-        },
-        "player2": {
-            "id": 5642779,
-            "name": "heyronii"
-        },
-        "player3": {
-            "id": 8007528,
-            "name": "Raikouhou"
-        },
-        "player4": {
-            "id": 5642779,
-            "name": "heyronii"
-        },
-        "player5": {
-            "id": 8007528,
-            "name": "Raikouhou"
-        },
-        "player6": {
-            "id": 5642779,
-            "name": "heyronii"
-        },
-        "player7": {
-            "id": 8007528,
-            "name": "Raikouhou"
-        },
-        "player8": {
-            "id": 5642779,
-            "name": "heyronii"
-        }
-    },
-    {
-        "teamName": "MiI",
-        "ISO3166Alpha2": "UA",
-        "seed": 26,
-        "player1": {
-            "id": 10073635,
-            "name": "dench"
-        },
-        "player2": {
-            "id": 10073635,
-            "name": "dench"
-        },
-        "player3": {
-            "id": 10073635,
-            "name": "dench"
-        },
-        "player4": {
-            "id": 10073635,
-            "name": "dench"
-        },
-        "player5": {
-            "id": 10073635,
-            "name": "dench"
-        },
-        "player6": {
-            "id": 10073635,
-            "name": "dench"
-        },
-        "player7": {
-            "id": 10073635,
-            "name": "dench"
-        },
-        "player8": {
-            "id": 10073635,
-            "name": "dench"
-        }
-    },
-    {
-        "teamName": "MiK",
-        "ISO3166Alpha2": "US",
-        "seed": 27,
-        "player1": {
-            "id": 4384207,
-            "name": "DigitalHypno"
-        },
-        "player2": {
-            "id": 3126596,
-            "name": "Mlaw"
-        },
-        "player3": {
-            "id": 4384207,
-            "name": "DigitalHypno"
-        },
-        "player4": {
-            "id": 3126596,
-            "name": "Mlaw"
-        },
-        "player5": {
-            "id": 4384207,
-            "name": "DigitalHypno"
-        },
-        "player6": {
-            "id": 3126596,
-            "name": "Mlaw"
-        },
-        "player7": {
-            "id": 4384207,
-            "name": "DigitalHypno"
-        },
-        "player8": {
-            "id": 3126596,
-            "name": "Mlaw"
-        }
-    },
-    {
-        "teamName": "MiL",
-        "ISO3166Alpha2": "US",
-        "seed": 27,
-        "player1": {
-            "id": 4384207,
-            "name": "DigitalHypno"
-        },
-        "player2": {
-            "id": 3126596,
-            "name": "Mlaw"
-        },
-        "player3": {
-            "id": 4384207,
-            "name": "DigitalHypno"
-        },
-        "player4": {
-            "id": 3126596,
-            "name": "Mlaw"
-        },
-        "player5": {
-            "id": 4384207,
-            "name": "DigitalHypno"
-        },
-        "player6": {
-            "id": 3126596,
-            "name": "Mlaw"
-        },
-        "player7": {
-            "id": 4384207,
-            "name": "DigitalHypno"
-        },
-        "player8": {
-            "id": 3126596,
-            "name": "Mlaw"
-        }
-    },
-    {
-        "teamName": "MiM",
-        "ISO3166Alpha2": "AU",
-        "seed": 2,
-        "player1": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player2": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player3": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player4": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player5": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player6": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player7": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        },
-        "player8": {
-            "id": 7477458,
-            "name": "Jordan The Bear"
-        }
-    },
-    {
-        "teamName": "MiN",
-        "ISO3166Alpha2": "BE",
-        "seed": 3,
-        "player1": {
-            "id": 7078544,
-            "name": "Hanori"
-        },
-        "player2": {
-            "id": 3168085,
-            "name": "Fblade"
-        },
-        "player3": {
-            "id": 7078544,
-            "name": "Hanori"
-        },
-        "player4": {
-            "id": 3168085,
-            "name": "Fblade"
-        },
-        "player5": {
-            "id": 7078544,
-            "name": "Hanori"
-        },
-        "player6": {
-            "id": 3168085,
-            "name": "Fblade"
-        },
-        "player7": {
-            "id": 7078544,
-            "name": "Hanori"
-        },
-        "player8": {
-            "id": 3168085,
-            "name": "Fblade"
-        }
-    },
-    {
-        "teamName": "MiO",
-        "ISO3166Alpha2": "BR",
-        "seed": 4,
-        "player1": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player2": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player3": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player4": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player5": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player6": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player7": {
-            "id": 4277702,
-            "name": "Mystia"
-        },
-        "player8": {
-            "id": 4277702,
-            "name": "Mystia"
-        }
-    },
-    {
-        "teamName": "MiP",
-        "ISO3166Alpha2": "CA",
-        "seed": 5,
-        "player1": {
-            "id": 5425046,
-            "name": "Vespirit"
-        },
-        "player2": {
-            "id": 3737401,
-            "name": "neuro"
-        },
-        "player3": {
-            "id": 5425046,
-            "name": "Vespirit"
-        },
-        "player4": {
-            "id": 3737401,
-            "name": "neuro"
-        },
-        "player5": {
-            "id": 5425046,
-            "name": "Vespirit"
-        },
-        "player6": {
-            "id": 3737401,
-            "name": "neuro"
-        },
-        "player7": {
-            "id": 5425046,
-            "name": "Vespirit"
-        },
-        "player8": {
-            "id": 3737401,
-            "name": "neuro"
-        }
+    "player8": {
+      "id": 15041227,
+      "name": "vikTempest"
     }
+  },
+  {
+    "teamName": "Austria B",
+    "ISO3166Alpha2": "AT",
+    "acronym": "AT B",
+    "seed": 0,
+    "player1": {
+      "id": 12639976,
+      "name": "VivianBanshee"
+    },
+    "player2": {
+      "id": 33801506,
+      "name": "greeeal"
+    },
+    "player3": {
+      "id": 38543767,
+      "name": "HatsuneMeow"
+    },
+    "player4": {
+      "id": 37245708,
+      "name": "iRiann"
+    },
+    "player5": {
+      "id": 16746215,
+      "name": "adinko57"
+    },
+    "player6": {
+      "id": 20505641,
+      "name": "Saaskrieger"
+    },
+    "player7": {
+      "id": 21759323,
+      "name": "Clemi1337"
+    },
+    "player8": {
+      "id": 8865200,
+      "name": "Rulehd"
+    }
+  },
+  {
+    "teamName": "Austria C",
+    "ISO3166Alpha2": "AT",
+    "acronym": "AT C",
+    "seed": 0,
+    "player1": {
+      "id": 31713010,
+      "name": "Maiyk"
+    },
+    "player2": {
+      "id": 953405,
+      "name": "novaaa"
+    },
+    "player3": {
+      "id": 30436331,
+      "name": "Leon31"
+    },
+    "player4": {
+      "id": 15416451,
+      "name": "tqbi"
+    },
+    "player5": {
+      "id": 15826564,
+      "name": "Emaye"
+    },
+    "player6": {
+      "id": 28627295,
+      "name": "Krocha"
+    },
+    "player7": {
+      "id": 9735579,
+      "name": "-kani"
+    },
+    "player8": {
+      "id": 13984284,
+      "name": "MenZe"
+    }
+  },
+  {
+    "teamName": "Belarus",
+    "ISO3166Alpha2": "BY",
+    "acronym": "BY",
+    "seed": 0,
+    "player1": {
+      "id": 11634735,
+      "name": "PahaPlay"
+    },
+    "player2": {
+      "id": 36567517,
+      "name": "Amur_"
+    },
+    "player3": {
+      "id": 35704145,
+      "name": "Netirok"
+    },
+    "player4": {
+      "id": 9858004,
+      "name": "Bekus"
+    },
+    "player5": {
+      "id": 11268782,
+      "name": "Togipy"
+    },
+    "player6": {
+      "id": 29255751,
+      "name": "Xiva"
+    },
+    "player7": {
+      "id": 11558544,
+      "name": "HosimachiSuisei"
+    },
+    "player8": {
+      "id": 12929772,
+      "name": "Tayofumo"
+    }
+  },
+  {
+    "teamName": "Belarus B",
+    "ISO3166Alpha2": "BY",
+    "acronym": "BY B",
+    "seed": 0,
+    "player1": {
+      "id": 17284832,
+      "name": "bardyur21"
+    },
+    "player2": {
+      "id": 15928429,
+      "name": "JOHN FEMBOY"
+    },
+    "player3": {
+      "id": 15353391,
+      "name": "kasikomi"
+    },
+    "player4": {
+      "id": 38406752,
+      "name": "Xhevk"
+    },
+    "player5": {
+      "id": 35863516,
+      "name": "Nofelet"
+    },
+    "player6": {
+      "id": 12966727,
+      "name": "nightlier"
+    },
+    "player7": {
+      "id": 16722462,
+      "name": "sick of Osu"
+    },
+    "player8": {
+      "id": 27906015,
+      "name": "Darloong"
+    }
+  },
+  {
+    "teamName": "Belarus C",
+    "ISO3166Alpha2": "BY",
+    "acronym": "BY C",
+    "seed": 0,
+    "player1": {
+      "id": 18030717,
+      "name": "Monreale"
+    },
+    "player2": {
+      "id": 36705433,
+      "name": "d0mik"
+    },
+    "player3": {
+      "id": 32088717,
+      "name": "axismember"
+    },
+    "player4": {
+      "id": 19127514,
+      "name": "Remy16"
+    },
+    "player5": {
+      "id": 37685891,
+      "name": "Draglorionim"
+    },
+    "player6": {
+      "id": 13628202,
+      "name": "LIMF4"
+    },
+    "player7": {
+      "id": 11291850,
+      "name": "wAniLove"
+    },
+    "player8": {
+      "id": 11037294,
+      "name": "Amamiya Mitoro"
+    }
+  },
+  {
+    "teamName": "BeLux",
+    "ISO3166Alpha2": "BX",
+    "acronym": "BX",
+    "seed": 0,
+    "player1": {
+      "id": 8456924,
+      "name": "megafasator"
+    },
+    "player2": {
+      "id": 15124593,
+      "name": "Kaja"
+    },
+    "player3": {
+      "id": 11432250,
+      "name": "_Icy"
+    },
+    "player4": {
+      "id": 27843352,
+      "name": "InfernalQueen"
+    },
+    "player5": {
+      "id": 25059018,
+      "name": "border"
+    },
+    "player6": {
+      "id": 6601834,
+      "name": "blueflareblitz"
+    },
+    "player7": {
+      "id": 12482759,
+      "name": "armpitlover69"
+    },
+    "player8": {
+      "id": 13273449,
+      "name": "Bl1tz_OwO"
+    }
+  },
+  {
+    "teamName": "BeLux B",
+    "ISO3166Alpha2": "BX",
+    "acronym": "BX B",
+    "seed": 0,
+    "player1": {
+      "id": 22608407,
+      "name": "Drippy fox"
+    },
+    "player2": {
+      "id": 14451511,
+      "name": "DwK"
+    },
+    "player3": {
+      "id": 18635909,
+      "name": "dopefunname"
+    },
+    "player4": {
+      "id": 22313779,
+      "name": "raf_"
+    },
+    "player5": {
+      "id": 13357530,
+      "name": "Alfalois"
+    },
+    "player6": {
+      "id": 37724753,
+      "name": "Soep"
+    },
+    "player7": {
+      "id": 22673946,
+      "name": "kiyanoa423"
+    },
+    "player8": {
+      "id": 17048611,
+      "name": "Kiwipur"
+    }
+  },
+  {
+    "teamName": "Czechia",
+    "ISO3166Alpha2": "CZ",
+    "acronym": "CZ",
+    "seed": 0,
+    "player1": {
+      "id": 14359594,
+      "name": "Fordor"
+    },
+    "player2": {
+      "id": 15379376,
+      "name": "Andysaur_"
+    },
+    "player3": {
+      "id": 10949503,
+      "name": "Hazuki Sendai"
+    },
+    "player4": {
+      "id": 14760080,
+      "name": "VVi11iam"
+    },
+    "player5": {
+      "id": 12448736,
+      "name": "--Corpse--"
+    },
+    "player6": {
+      "id": 15415571,
+      "name": "Bacmi"
+    },
+    "player7": {
+      "id": 17094356,
+      "name": "Lapoxs"
+    },
+    "player8": {
+      "id": 22542518,
+      "name": "RunnyMoony"
+    }
+  },
+  {
+    "teamName": "Denmark",
+    "ISO3166Alpha2": "DK",
+    "acronym": "DK",
+    "seed": 0,
+    "player1": {
+      "id": 19132590,
+      "name": "tjukas"
+    },
+    "player2": {
+      "id": 4773990,
+      "name": "darkkiller1324"
+    },
+    "player3": {
+      "id": 10831457,
+      "name": "thiez"
+    },
+    "player4": {
+      "id": 14292876,
+      "name": "prime dolf"
+    },
+    "player5": {
+      "id": 22393447,
+      "name": "PandaguinDK"
+    },
+    "player6": {
+      "id": 11150569,
+      "name": "Suisei-"
+    },
+    "player7": {
+      "id": 20320890,
+      "name": "Nocal"
+    },
+    "player8": {
+      "id": 12778105,
+      "name": "VaerstEZSpiller"
+    }
+  },
+  {
+    "teamName": "Denmark B",
+    "ISO3166Alpha2": "DK",
+    "acronym": "DK B",
+    "seed": 0,
+    "player1": {
+      "id": 11485703,
+      "name": "Drayko"
+    },
+    "player2": {
+      "id": 36212031,
+      "name": "will_tsuki"
+    },
+    "player3": {
+      "id": 19457606,
+      "name": "Hywi"
+    },
+    "player4": {
+      "id": 36825507,
+      "name": "VIP_Frede"
+    },
+    "player5": {
+      "id": 16267293,
+      "name": "abe_1_2_3"
+    },
+    "player6": {
+      "id": 18830765,
+      "name": "kaaap"
+    },
+    "player7": {
+      "id": 12700311,
+      "name": "emil1773"
+    },
+    "player8": {
+      "id": 11379059,
+      "name": "IglooKim"
+    }
+  },
+  {
+    "teamName": "Estonia",
+    "ISO3166Alpha2": "EE",
+    "acronym": "EE",
+    "seed": 0,
+    "player1": {
+      "id": 21697571,
+      "name": "plutodot"
+    },
+    "player2": {
+      "id": 3974292,
+      "name": "blourgh"
+    },
+    "player3": {
+      "id": 30736841,
+      "name": "FURRYFEET1"
+    },
+    "player4": {
+      "id": 13360536,
+      "name": "LarptrollMC"
+    },
+    "player5": {
+      "id": 25387732,
+      "name": "marko"
+    },
+    "player6": {
+      "id": 19421485,
+      "name": "Mullimees"
+    },
+    "player7": {
+      "id": 11371546,
+      "name": "KareVulli"
+    },
+    "player8": {
+      "id": 14349341,
+      "name": "lil Abyssal"
+    }
+  },
+  {
+    "teamName": "Estonia B",
+    "ISO3166Alpha2": "EE",
+    "acronym": "EE B",
+    "seed": 0,
+    "player1": {
+      "id": 6338491,
+      "name": "Psycannalise"
+    },
+    "player2": {
+      "id": 19421965,
+      "name": "zynnu"
+    },
+    "player3": {
+      "id": 12284276,
+      "name": "plose"
+    },
+    "player4": {
+      "id": 13893715,
+      "name": "D3HUX"
+    },
+    "player5": {
+      "id": 19500711,
+      "name": "Devi"
+    },
+    "player6": {
+      "id": 12316220,
+      "name": "Eokra"
+    },
+    "player7": {
+      "id": 15730944,
+      "name": "Rosenberg"
+    },
+    "player8": {
+      "id": null,
+      "name": null
+    }
+  },
+  {
+    "teamName": "Ex-Yugoslavia",
+    "ISO3166Alpha2": "EX",
+    "acronym": "EX",
+    "seed": 0,
+    "player1": {
+      "id": 17246841,
+      "name": "MarkoXDDD"
+    },
+    "player2": {
+      "id": 19058189,
+      "name": "d0a"
+    },
+    "player3": {
+      "id": 14666725,
+      "name": "Sirek"
+    },
+    "player4": {
+      "id": 16360422,
+      "name": "chepy"
+    },
+    "player5": {
+      "id": 28141439,
+      "name": "KINGVON1738"
+    },
+    "player6": {
+      "id": 7388062,
+      "name": "iRumble"
+    },
+    "player7": {
+      "id": 11399015,
+      "name": "MewZex"
+    },
+    "player8": {
+      "id": 17894313,
+      "name": "makosguba12"
+    }
+  },
+  {
+    "teamName": "Finland",
+    "ISO3166Alpha2": "FI",
+    "acronym": "FI",
+    "seed": 0,
+    "player1": {
+      "id": 21744112,
+      "name": "bubuo"
+    },
+    "player2": {
+      "id": 10553321,
+      "name": "lukey"
+    },
+    "player3": {
+      "id": 8334724,
+      "name": "matsubishi"
+    },
+    "player4": {
+      "id": 13415000,
+      "name": "Jerezz"
+    },
+    "player5": {
+      "id": 7459368,
+      "name": "Dmitri"
+    },
+    "player6": {
+      "id": 3786620,
+      "name": "Pickxarro"
+    },
+    "player7": {
+      "id": 6813377,
+      "name": "EsRiku"
+    },
+    "player8": {
+      "id": 18412976,
+      "name": "PepsoDens"
+    }
+  },
+  {
+    "teamName": "Finland B",
+    "ISO3166Alpha2": "FI",
+    "acronym": "FI B",
+    "seed": 0,
+    "player1": {
+      "id": 8873753,
+      "name": "jonttu45"
+    },
+    "player2": {
+      "id": 8810520,
+      "name": "Asairan"
+    },
+    "player3": {
+      "id": 13263459,
+      "name": "daoxide"
+    },
+    "player4": {
+      "id": 14695505,
+      "name": "Tynkky"
+    },
+    "player5": {
+      "id": 17245855,
+      "name": "PASKAAPYLLYS24"
+    },
+    "player6": {
+      "id": 10453000,
+      "name": "Refud"
+    },
+    "player7": {
+      "id": 36349844,
+      "name": "v1rtue"
+    },
+    "player8": {
+      "id": 14936063,
+      "name": "Tek0"
+    }
+  },
+  {
+    "teamName": "Finland C",
+    "ISO3166Alpha2": "FI",
+    "acronym": "FI C",
+    "seed": 0,
+    "player1": {
+      "id": 6962961,
+      "name": "kimi321"
+    },
+    "player2": {
+      "id": 11506206,
+      "name": "TK-"
+    },
+    "player3": {
+      "id": 3602620,
+      "name": "Herkkupala"
+    },
+    "player4": {
+      "id": 10365034,
+      "name": "Asenne"
+    },
+    "player5": {
+      "id": 3910195,
+      "name": "EduHD"
+    },
+    "player6": {
+      "id": 14922570,
+      "name": "Jallukka"
+    },
+    "player7": {
+      "id": 21073465,
+      "name": "sph3re"
+    },
+    "player8": {
+      "id": null,
+      "name": null
+    }
+  },
+  {
+    "teamName": "France",
+    "ISO3166Alpha2": "FR",
+    "acronym": "FR",
+    "seed": 0,
+    "player1": {
+      "id": 13579528,
+      "name": "Hyuras"
+    },
+    "player2": {
+      "id": 17283628,
+      "name": "Ikkyu"
+    },
+    "player3": {
+      "id": 17890673,
+      "name": "Mykado le gato"
+    },
+    "player4": {
+      "id": 21513979,
+      "name": "cxlturs"
+    },
+    "player5": {
+      "id": 27461741,
+      "name": "yevgeniya"
+    },
+    "player6": {
+      "id": 6987710,
+      "name": "ManiaP"
+    },
+    "player7": {
+      "id": 17507174,
+      "name": "shibenz"
+    },
+    "player8": {
+      "id": 14951633,
+      "name": "LouisD"
+    }
+  },
+  {
+    "teamName": "France B",
+    "ISO3166Alpha2": "FR",
+    "acronym": "FR B",
+    "seed": 0,
+    "player1": {
+      "id": 13963691,
+      "name": "Drakkles"
+    },
+    "player2": {
+      "id": 12674517,
+      "name": "Fayar"
+    },
+    "player3": {
+      "id": 20064153,
+      "name": "MiniShaawn"
+    },
+    "player4": {
+      "id": 15352147,
+      "name": "Nakili"
+    },
+    "player5": {
+      "id": 5850031,
+      "name": "Hardstcukc 3"
+    },
+    "player6": {
+      "id": 10262052,
+      "name": "ozer"
+    },
+    "player7": {
+      "id": 16050547,
+      "name": "Jupun__"
+    },
+    "player8": {
+      "id": 4097394,
+      "name": "Mout"
+    }
+  },
+  {
+    "teamName": "France C",
+    "ISO3166Alpha2": "FR",
+    "acronym": "FR C",
+    "seed": 0,
+    "player1": {
+      "id": 7365196,
+      "name": "Nos_If"
+    },
+    "player2": {
+      "id": 14665715,
+      "name": "wtfitshard"
+    },
+    "player3": {
+      "id": 14749940,
+      "name": "Dendoza"
+    },
+    "player4": {
+      "id": 16729213,
+      "name": "Pikolin70"
+    },
+    "player5": {
+      "id": 15872196,
+      "name": "bbydoll"
+    },
+    "player6": {
+      "id": 21225524,
+      "name": "Zeroidee"
+    },
+    "player7": {
+      "id": 26680086,
+      "name": "Gapacho"
+    },
+    "player8": {
+      "id": 34958784,
+      "name": "Imagine Breaker"
+    }
+  },
+  {
+    "teamName": "Germany",
+    "ISO3166Alpha2": "DE",
+    "acronym": "DE",
+    "seed": 0,
+    "player1": {
+      "id": 28663011,
+      "name": "ShiohriMyLove"
+    },
+    "player2": {
+      "id": 8401053,
+      "name": "Echo Form"
+    },
+    "player3": {
+      "id": 23261764,
+      "name": "-Matti"
+    },
+    "player4": {
+      "id": 30979124,
+      "name": "yiyao1229"
+    },
+    "player5": {
+      "id": 17449596,
+      "name": "Cerelydra"
+    },
+    "player6": {
+      "id": 15462820,
+      "name": "-Laslo"
+    },
+    "player7": {
+      "id": 5913551,
+      "name": "zcrz"
+    },
+    "player8": {
+      "id": 17045442,
+      "name": "Argarflo"
+    }
+  },
+  {
+    "teamName": "Germany B",
+    "ISO3166Alpha2": "DE",
+    "acronym": "DE B",
+    "seed": 0,
+    "player1": {
+      "id": 7507315,
+      "name": "Dasoecwkoh"
+    },
+    "player2": {
+      "id": 12431599,
+      "name": "MehlsackX"
+    },
+    "player3": {
+      "id": 16363979,
+      "name": "Korhyn"
+    },
+    "player4": {
+      "id": 34423321,
+      "name": "TTTFaith"
+    },
+    "player5": {
+      "id": 18352115,
+      "name": "Tey"
+    },
+    "player6": {
+      "id": 22094038,
+      "name": "DIO I"
+    },
+    "player7": {
+      "id": 37275975,
+      "name": "Typchen"
+    },
+    "player8": {
+      "id": 27514055,
+      "name": "Chthollyiro"
+    }
+  },
+  {
+    "teamName": "Germany C",
+    "ISO3166Alpha2": "DE",
+    "acronym": "DE C",
+    "seed": 0,
+    "player1": {
+      "id": 22274187,
+      "name": "shinuya"
+    },
+    "player2": {
+      "id": 7472155,
+      "name": "monkey1534"
+    },
+    "player3": {
+      "id": 32672136,
+      "name": "Elexy-"
+    },
+    "player4": {
+      "id": 7317147,
+      "name": "TheChaozEmperor"
+    },
+    "player5": {
+      "id": 9351879,
+      "name": "Mazzen"
+    },
+    "player6": {
+      "id": 24429661,
+      "name": "plusFlower"
+    },
+    "player7": {
+      "id": 36364923,
+      "name": "el pato leo"
+    },
+    "player8": {
+      "id": 25453473,
+      "name": "McJustin_"
+    }
+  },
+  {
+    "teamName": "Greece",
+    "ISO3166Alpha2": "GR",
+    "acronym": "GR",
+    "seed": 0,
+    "player1": {
+      "id": 20163454,
+      "name": "Double_"
+    },
+    "player2": {
+      "id": 17459468,
+      "name": "Dexitry"
+    },
+    "player3": {
+      "id": 10077264,
+      "name": "nik"
+    },
+    "player4": {
+      "id": 20724734,
+      "name": "worst gr player"
+    },
+    "player5": {
+      "id": 12546105,
+      "name": "Elfakos"
+    },
+    "player6": {
+      "id": 5380583,
+      "name": "Ice Poseidon Cx"
+    },
+    "player7": {
+      "id": 19300413,
+      "name": "- Pure -"
+    },
+    "player8": {
+      "id": 29282310,
+      "name": "Saguno Kora"
+    }
+  },
+  {
+    "teamName": "Hungary",
+    "ISO3166Alpha2": "HU",
+    "acronym": "HU",
+    "seed": 0,
+    "player1": {
+      "id": 13213052,
+      "name": "Hirvaaad"
+    },
+    "player2": {
+      "id": 30434616,
+      "name": "Sploid"
+    },
+    "player3": {
+      "id": 18690280,
+      "name": "raven_waffles"
+    },
+    "player4": {
+      "id": 24099662,
+      "name": "Terciusz"
+    },
+    "player5": {
+      "id": 10767001,
+      "name": "681743801"
+    },
+    "player6": {
+      "id": 12452243,
+      "name": "ffelix"
+    },
+    "player7": {
+      "id": 14823201,
+      "name": "Bmalata"
+    },
+    "player8": {
+      "id": 9931688,
+      "name": "fLaRe1"
+    }
+  },
+  {
+    "teamName": "Hungary B",
+    "ISO3166Alpha2": "HU",
+    "acronym": "HU B",
+    "seed": 0,
+    "player1": {
+      "id": 14540907,
+      "name": "Ninaa"
+    },
+    "player2": {
+      "id": 15025665,
+      "name": "HyBer"
+    },
+    "player3": {
+      "id": 18442982,
+      "name": "Otnaz"
+    },
+    "player4": {
+      "id": 19986330,
+      "name": "A12xb73ck0D"
+    },
+    "player5": {
+      "id": 13651236,
+      "name": "szgeri200"
+    },
+    "player6": {
+      "id": 30784437,
+      "name": "deakkristi"
+    },
+    "player7": {
+      "id": 32860703,
+      "name": "animedudak"
+    },
+    "player8": {
+      "id": 15591877,
+      "name": "Microharcos"
+    }
+  },
+  {
+    "teamName": "Hungary C",
+    "ISO3166Alpha2": "HU",
+    "acronym": "HU C",
+    "seed": 0,
+    "player1": {
+      "id": 34093615,
+      "name": "Eclipse_XonoX"
+    },
+    "player2": {
+      "id": 13575158,
+      "name": "Wollas"
+    },
+    "player3": {
+      "id": 16770227,
+      "name": "suhanc"
+    },
+    "player4": {
+      "id": 11728370,
+      "name": "impero"
+    },
+    "player5": {
+      "id": 18281832,
+      "name": "Hunnus"
+    },
+    "player6": {
+      "id": 17999464,
+      "name": "Maxsz001"
+    },
+    "player7": {
+      "id": 8890393,
+      "name": "Velonthis"
+    },
+    "player8": {
+      "id": 20802486,
+      "name": "balazsmate"
+    }
+  },
+  {
+    "teamName": "Ireland",
+    "ISO3166Alpha2": "IE",
+    "acronym": "IE",
+    "seed": 0,
+    "player1": {
+      "id": 11332703,
+      "name": "PoSharTo"
+    },
+    "player2": {
+      "id": 5046915,
+      "name": "KSTBAD"
+    },
+    "player3": {
+      "id": 10040214,
+      "name": "KaiWhen"
+    },
+    "player4": {
+      "id": 4073754,
+      "name": "nat"
+    },
+    "player5": {
+      "id": 17816605,
+      "name": "alleycatZ"
+    },
+    "player6": {
+      "id": 27067039,
+      "name": "Gooser_"
+    },
+    "player7": {
+      "id": 16131075,
+      "name": "Shattered"
+    },
+    "player8": {
+      "id": 19767508,
+      "name": "Impressive Duck"
+    }
+  },
+  {
+    "teamName": "Ireland B",
+    "ISO3166Alpha2": "IE",
+    "acronym": "IE B",
+    "seed": 0,
+    "player1": {
+      "id": 5895059,
+      "name": "Howlism"
+    },
+    "player2": {
+      "id": 13529647,
+      "name": "Coor"
+    },
+    "player3": {
+      "id": 17483784,
+      "name": "kunzy"
+    },
+    "player4": {
+      "id": 2479300,
+      "name": "zoeyDAYO"
+    },
+    "player5": {
+      "id": 36389840,
+      "name": "MahiruTao"
+    },
+    "player6": {
+      "id": 12286201,
+      "name": "100 gecs"
+    },
+    "player7": {
+      "id": 14044464,
+      "name": "ModernWolf"
+    },
+    "player8": {
+      "id": null,
+      "name": null
+    }
+  },
+  {
+    "teamName": "Italy",
+    "ISO3166Alpha2": "IT",
+    "acronym": "IT",
+    "seed": 0,
+    "player1": {
+      "id": 11007852,
+      "name": "Poof"
+    },
+    "player2": {
+      "id": 18408177,
+      "name": "No0b_Gaia7"
+    },
+    "player3": {
+      "id": 23384384,
+      "name": "Nisico"
+    },
+    "player4": {
+      "id": 10845761,
+      "name": "frewayk"
+    },
+    "player5": {
+      "id": 3262821,
+      "name": "[SPNG] Sim0"
+    },
+    "player6": {
+      "id": 7329177,
+      "name": "SIMONETRAPANI"
+    },
+    "player7": {
+      "id": 30077707,
+      "name": "Flambed"
+    },
+    "player8": {
+      "id": 24606029,
+      "name": "java7"
+    }
+  },
+  {
+    "teamName": "Italy B",
+    "ISO3166Alpha2": "IT",
+    "acronym": "IT B",
+    "seed": 0,
+    "player1": {
+      "id": 10021819,
+      "name": "Minion24"
+    },
+    "player2": {
+      "id": 25274925,
+      "name": "Pask24"
+    },
+    "player3": {
+      "id": 16813846,
+      "name": "Arcueid"
+    },
+    "player4": {
+      "id": 22602955,
+      "name": "JhinGoBRRRR"
+    },
+    "player5": {
+      "id": 34258992,
+      "name": "SC Sadder"
+    },
+    "player6": {
+      "id": 17976596,
+      "name": "Jubito3000"
+    },
+    "player7": {
+      "id": 27941904,
+      "name": "p3ppe"
+    },
+    "player8": {
+      "id": 22973402,
+      "name": "Darkyyyy"
+    }
+  },
+  {
+    "teamName": "Kazakhstan",
+    "ISO3166Alpha2": "KZ",
+    "acronym": "KZ",
+    "seed": 0,
+    "player1": {
+      "id": 17532897,
+      "name": "OfFCourse_"
+    },
+    "player2": {
+      "id": 10054893,
+      "name": "hahahami"
+    },
+    "player3": {
+      "id": 17687091,
+      "name": "caqopuTT"
+    },
+    "player4": {
+      "id": 11429719,
+      "name": "perruH"
+    },
+    "player5": {
+      "id": 22417587,
+      "name": "zajoha"
+    },
+    "player6": {
+      "id": 12750767,
+      "name": "-317"
+    },
+    "player7": {
+      "id": 21029428,
+      "name": "konina enjoyer"
+    },
+    "player8": {
+      "id": 34470719,
+      "name": "vetochkin"
+    }
+  },
+  {
+    "teamName": "Kazakhstan B",
+    "ISO3166Alpha2": "KZ",
+    "acronym": "KZ B",
+    "seed": 0,
+    "player1": {
+      "id": 36008937,
+      "name": "frozi4ka1945"
+    },
+    "player2": {
+      "id": 14414480,
+      "name": "Top4guy"
+    },
+    "player3": {
+      "id": 22238229,
+      "name": "ASecretCube"
+    },
+    "player4": {
+      "id": 34149670,
+      "name": "osigman"
+    },
+    "player5": {
+      "id": 9009104,
+      "name": "Offrain"
+    },
+    "player6": {
+      "id": 14367718,
+      "name": "Prikolist"
+    },
+    "player7": {
+      "id": 11925843,
+      "name": "hina choco"
+    },
+    "player8": {
+      "id": 14973013,
+      "name": "neizawa"
+    }
+  },
+  {
+    "teamName": "Kazakhstan C",
+    "ISO3166Alpha2": "KZ",
+    "acronym": "KZ C",
+    "seed": 0,
+    "player1": {
+      "id": 25735838,
+      "name": "Ramside"
+    },
+    "player2": {
+      "id": 18735106,
+      "name": "Leucivon"
+    },
+    "player3": {
+      "id": 12321826,
+      "name": "Ds-13-"
+    },
+    "player4": {
+      "id": 11381786,
+      "name": "Jlexa 6paTaH"
+    },
+    "player5": {
+      "id": 11890865,
+      "name": "Kippe"
+    },
+    "player6": {
+      "id": 36023681,
+      "name": "KANONIR"
+    },
+    "player7": {
+      "id": 12965428,
+      "name": "pekora02"
+    },
+    "player8": {
+      "id": 14785223,
+      "name": "JRoshyn"
+    }
+  },
+  {
+    "teamName": "Latvia",
+    "ISO3166Alpha2": "LV",
+    "acronym": "LV",
+    "seed": 0,
+    "player1": {
+      "id": 5055325,
+      "name": "goodfy"
+    },
+    "player2": {
+      "id": 8233839,
+      "name": "Mot1one"
+    },
+    "player3": {
+      "id": 38471184,
+      "name": "arNIX88"
+    },
+    "player4": {
+      "id": 15033784,
+      "name": "hydrogen bot"
+    },
+    "player5": {
+      "id": 2415231,
+      "name": "Valor"
+    },
+    "player6": {
+      "id": 17034803,
+      "name": "v4lt3r5"
+    },
+    "player7": {
+      "id": null,
+      "name": null
+    },
+    "player8": {
+      "id": null,
+      "name": null
+    }
+  },
+  {
+    "teamName": "Lithuania",
+    "ISO3166Alpha2": "LT",
+    "acronym": "LT",
+    "seed": 0,
+    "player1": {
+      "id": 14445167,
+      "name": "goldenjump"
+    },
+    "player2": {
+      "id": 6297236,
+      "name": "Z3uN"
+    },
+    "player3": {
+      "id": 11599086,
+      "name": "badapple102"
+    },
+    "player4": {
+      "id": 18225376,
+      "name": "IOugisI"
+    },
+    "player5": {
+      "id": 13186697,
+      "name": "Arijus"
+    },
+    "player6": {
+      "id": 8776622,
+      "name": "how2style"
+    },
+    "player7": {
+      "id": 13674524,
+      "name": "PracticeDummy"
+    },
+    "player8": {
+      "id": 19875855,
+      "name": "Twinkynator"
+    }
+  },
+  {
+    "teamName": "Netherlands",
+    "ISO3166Alpha2": "NL",
+    "acronym": "NL",
+    "seed": 0,
+    "player1": {
+      "id": 21586994,
+      "name": "Heavymetal4life"
+    },
+    "player2": {
+      "id": 19453671,
+      "name": "olifanten"
+    },
+    "player3": {
+      "id": 14090438,
+      "name": "UnveiledGolem"
+    },
+    "player4": {
+      "id": 9425864,
+      "name": "Devrimon"
+    },
+    "player5": {
+      "id": 9105399,
+      "name": "Cootiezi"
+    },
+    "player6": {
+      "id": 12839455,
+      "name": "Joeri"
+    },
+    "player7": {
+      "id": 2844779,
+      "name": "boterham"
+    },
+    "player8": {
+      "id": 18659783,
+      "name": "Kwal1976"
+    }
+  },
+  {
+    "teamName": "Netherlands B",
+    "ISO3166Alpha2": "NL",
+    "acronym": "NL B",
+    "seed": 0,
+    "player1": {
+      "id": 419705,
+      "name": "Synchrostar"
+    },
+    "player2": {
+      "id": 4793715,
+      "name": "Yiul"
+    },
+    "player3": {
+      "id": 22139521,
+      "name": "Kang"
+    },
+    "player4": {
+      "id": 13702202,
+      "name": "NeonCircles"
+    },
+    "player5": {
+      "id": 13032176,
+      "name": "Shiori Miyagi"
+    },
+    "player6": {
+      "id": 311490,
+      "name": "Danneh"
+    },
+    "player7": {
+      "id": 35692622,
+      "name": "SantanBoss0"
+    },
+    "player8": {
+      "id": 15141660,
+      "name": "Xicit"
+    }
+  },
+  {
+    "teamName": "Norway",
+    "ISO3166Alpha2": "NO",
+    "acronym": "NO",
+    "seed": 0,
+    "player1": {
+      "id": 20373027,
+      "name": "Laurus"
+    },
+    "player2": {
+      "id": 9712974,
+      "name": "Bismarck"
+    },
+    "player3": {
+      "id": 14490030,
+      "name": "FREE LIL DURK"
+    },
+    "player4": {
+      "id": 23680076,
+      "name": "Mathias"
+    },
+    "player5": {
+      "id": 18373466,
+      "name": "NiHoDi"
+    },
+    "player6": {
+      "id": 11822052,
+      "name": "Piston Norge"
+    },
+    "player7": {
+      "id": 12413563,
+      "name": "Sjauwn"
+    },
+    "player8": {
+      "id": 5989479,
+      "name": "Stian"
+    }
+  },
+  {
+    "teamName": "Norway B",
+    "ISO3166Alpha2": "NO",
+    "acronym": "NO B",
+    "seed": 0,
+    "player1": {
+      "id": 12292635,
+      "name": "ICBM"
+    },
+    "player2": {
+      "id": 12913531,
+      "name": "Mart1n"
+    },
+    "player3": {
+      "id": 21272941,
+      "name": "Egg06"
+    },
+    "player4": {
+      "id": 24986129,
+      "name": "Z00M"
+    },
+    "player5": {
+      "id": 11045151,
+      "name": "Narin Mikure"
+    },
+    "player6": {
+      "id": 11882722,
+      "name": "Akaane"
+    },
+    "player7": {
+      "id": 16001870,
+      "name": "Thimoz"
+    },
+    "player8": {
+      "id": 35607593,
+      "name": "Haaland"
+    }
+  },
+  {
+    "teamName": "Poland",
+    "ISO3166Alpha2": "PL",
+    "acronym": "PL",
+    "seed": 0,
+    "player1": {
+      "id": 18389558,
+      "name": "Kyori_"
+    },
+    "player2": {
+      "id": 13088831,
+      "name": "opjami"
+    },
+    "player3": {
+      "id": 9578995,
+      "name": "ArturBestia69PL"
+    },
+    "player4": {
+      "id": 10850389,
+      "name": "My Angel Fubuki"
+    },
+    "player5": {
+      "id": 19118758,
+      "name": "Krzempek_Pasta"
+    },
+    "player6": {
+      "id": 26407710,
+      "name": "paprunia"
+    },
+    "player7": {
+      "id": 14315032,
+      "name": "__s0ra__"
+    },
+    "player8": {
+      "id": 18993489,
+      "name": "Propelli"
+    }
+  },
+  {
+    "teamName": "Poland B",
+    "ISO3166Alpha2": "PL",
+    "acronym": "PL B",
+    "seed": 0,
+    "player1": {
+      "id": 7472745,
+      "name": "kamalite"
+    },
+    "player2": {
+      "id": 11599395,
+      "name": "BALL 3D"
+    },
+    "player3": {
+      "id": 12839846,
+      "name": "milord21"
+    },
+    "player4": {
+      "id": 10133922,
+      "name": "Veh"
+    },
+    "player5": {
+      "id": 4352977,
+      "name": "[Nii-san]"
+    },
+    "player6": {
+      "id": 36975016,
+      "name": "qvavee"
+    },
+    "player7": {
+      "id": 12401219,
+      "name": "Qbaa"
+    },
+    "player8": {
+      "id": 16485088,
+      "name": "DT3"
+    }
+  },
+  {
+    "teamName": "Poland C",
+    "ISO3166Alpha2": "PL",
+    "acronym": "PL C",
+    "seed": 0,
+    "player1": {
+      "id": 11026363,
+      "name": "Pablinii"
+    },
+    "player2": {
+      "id": 2145505,
+      "name": "Nieudacznik"
+    },
+    "player3": {
+      "id": 19039463,
+      "name": "Hexag_"
+    },
+    "player4": {
+      "id": 19204047,
+      "name": "THE BEST HOBO"
+    },
+    "player5": {
+      "id": 14472389,
+      "name": "Scrn"
+    },
+    "player6": {
+      "id": 10619790,
+      "name": "Butu_"
+    },
+    "player7": {
+      "id": 10565596,
+      "name": "ZIELSKO BIALA"
+    },
+    "player8": {
+      "id": 9855488,
+      "name": "MouseR"
+    }
+  },
+  {
+    "teamName": "Portugal",
+    "ISO3166Alpha2": "PT",
+    "acronym": "PT",
+    "seed": 0,
+    "player1": {
+      "id": 15839660,
+      "name": "ReDLinE-"
+    },
+    "player2": {
+      "id": 11759901,
+      "name": "_Dahyun"
+    },
+    "player3": {
+      "id": 19618555,
+      "name": "-FemboyTomi-"
+    },
+    "player4": {
+      "id": 36297908,
+      "name": "Morcao"
+    },
+    "player5": {
+      "id": 33685871,
+      "name": "tamasco_fresco"
+    },
+    "player6": {
+      "id": 29266241,
+      "name": "WaterLex"
+    },
+    "player7": {
+      "id": 16840855,
+      "name": "wijqay"
+    },
+    "player8": {
+      "id": null,
+      "name": null
+    }
+  },
+  {
+    "teamName": "Romania",
+    "ISO3166Alpha2": "RO",
+    "acronym": "RO",
+    "seed": 0,
+    "player1": {
+      "id": 27483211,
+      "name": "Alamacabra"
+    },
+    "player2": {
+      "id": 13603871,
+      "name": "Korinna"
+    },
+    "player3": {
+      "id": 13990302,
+      "name": "mishifuari"
+    },
+    "player4": {
+      "id": 36262550,
+      "name": "pitol5mm"
+    },
+    "player5": {
+      "id": 29363426,
+      "name": "R1zzy2"
+    },
+    "player6": {
+      "id": 15196733,
+      "name": "pessi555"
+    },
+    "player7": {
+      "id": 11469987,
+      "name": "ZyptaR"
+    },
+    "player8": {
+      "id": 15744737,
+      "name": "prodii"
+    }
+  },
+  {
+    "teamName": "Romania B",
+    "ISO3166Alpha2": "RO",
+    "acronym": "RO B",
+    "seed": 0,
+    "player1": {
+      "id": 19500829,
+      "name": "awky"
+    },
+    "player2": {
+      "id": 10301226,
+      "name": "CentyLox"
+    },
+    "player3": {
+      "id": 10602922,
+      "name": "Alphara"
+    },
+    "player4": {
+      "id": 12357707,
+      "name": "ptc"
+    },
+    "player5": {
+      "id": 32315639,
+      "name": "- Hoffy -"
+    },
+    "player6": {
+      "id": 15709906,
+      "name": "iostpa"
+    },
+    "player7": {
+      "id": 14281206,
+      "name": "Foxonhill"
+    },
+    "player8": {
+      "id": 2013991,
+      "name": "Sincool"
+    }
+  },
+  {
+    "teamName": "Russian Federation",
+    "ISO3166Alpha2": "RU",
+    "acronym": "RU",
+    "seed": 0,
+    "player1": {
+      "id": 24420054,
+      "name": "RAGINGDASHIEje"
+    },
+    "player2": {
+      "id": 15242603,
+      "name": "9mi9"
+    },
+    "player3": {
+      "id": 10805852,
+      "name": "_necroplasma"
+    },
+    "player4": {
+      "id": 16873960,
+      "name": "Nennerce"
+    },
+    "player5": {
+      "id": 11234356,
+      "name": "Meowzarte"
+    },
+    "player6": {
+      "id": 7625087,
+      "name": "MAKCUM"
+    },
+    "player7": {
+      "id": 19130534,
+      "name": "Timur0506"
+    },
+    "player8": {
+      "id": 17124682,
+      "name": "Frindin"
+    }
+  },
+  {
+    "teamName": "Russian Federation B",
+    "ISO3166Alpha2": "RU",
+    "acronym": "RU B",
+    "seed": 0,
+    "player1": {
+      "id": 16937289,
+      "name": "andea"
+    },
+    "player2": {
+      "id": 10273040,
+      "name": "Uruha Russia"
+    },
+    "player3": {
+      "id": 23886766,
+      "name": "Tregsreidb"
+    },
+    "player4": {
+      "id": 34113549,
+      "name": "WhiteLife"
+    },
+    "player5": {
+      "id": 15095373,
+      "name": "flacko"
+    },
+    "player6": {
+      "id": 14133623,
+      "name": "0000"
+    },
+    "player7": {
+      "id": 20544827,
+      "name": "SONIX871"
+    },
+    "player8": {
+      "id": 31489109,
+      "name": "0gryzok"
+    }
+  },
+  {
+    "teamName": "Russian Federation C",
+    "ISO3166Alpha2": "RU",
+    "acronym": "RU C",
+    "seed": 0,
+    "player1": {
+      "id": 11359985,
+      "name": "8mi8"
+    },
+    "player2": {
+      "id": 14183344,
+      "name": "RoVnDaskE"
+    },
+    "player3": {
+      "id": 21360457,
+      "name": "ArlioN_-"
+    },
+    "player4": {
+      "id": 17371658,
+      "name": "limbolimp"
+    },
+    "player5": {
+      "id": 12704509,
+      "name": "TOPXVLAD"
+    },
+    "player6": {
+      "id": 19222871,
+      "name": "PiVoPoNiKa"
+    },
+    "player7": {
+      "id": 11226715,
+      "name": "raritochka"
+    },
+    "player8": {
+      "id": 10558588,
+      "name": "metalvampir"
+    }
+  },
+  {
+    "teamName": "Slovakia",
+    "ISO3166Alpha2": "SK",
+    "acronym": "SK",
+    "seed": 0,
+    "player1": {
+      "id": 18577066,
+      "name": "amynyan"
+    },
+    "player2": {
+      "id": 10791609,
+      "name": "My Angel Sylphy"
+    },
+    "player3": {
+      "id": 11546399,
+      "name": "Kihachu"
+    },
+    "player4": {
+      "id": 9357029,
+      "name": "EnchantedSpider"
+    },
+    "player5": {
+      "id": 14048569,
+      "name": "Dawiisko"
+    },
+    "player6": {
+      "id": 2849852,
+      "name": "Arthias"
+    },
+    "player7": {
+      "id": 20727746,
+      "name": "Suzuka Nakamoto"
+    },
+    "player8": {
+      "id": 10332976,
+      "name": "samko"
+    }
+  },
+  {
+    "teamName": "Spain",
+    "ISO3166Alpha2": "ES",
+    "acronym": "ES",
+    "seed": 0,
+    "player1": {
+      "id": 15254495,
+      "name": "Fieera"
+    },
+    "player2": {
+      "id": 3938945,
+      "name": "Widelux13"
+    },
+    "player3": {
+      "id": 36396047,
+      "name": "aleotcapitalist"
+    },
+    "player4": {
+      "id": 12759554,
+      "name": "MusicDropZ"
+    },
+    "player5": {
+      "id": 15627043,
+      "name": "Edrran"
+    },
+    "player6": {
+      "id": 18296881,
+      "name": "Zaik0"
+    },
+    "player7": {
+      "id": 17535663,
+      "name": "galaxyxy"
+    },
+    "player8": {
+      "id": 19744046,
+      "name": "FestivalFour179"
+    }
+  },
+  {
+    "teamName": "Spain B",
+    "ISO3166Alpha2": "ES",
+    "acronym": "ES B",
+    "seed": 0,
+    "player1": {
+      "id": 12781215,
+      "name": "laGmaN"
+    },
+    "player2": {
+      "id": 20388417,
+      "name": "Erikillo"
+    },
+    "player3": {
+      "id": 10771616,
+      "name": "EDn"
+    },
+    "player4": {
+      "id": 4638940,
+      "name": "Sakuya-"
+    },
+    "player5": {
+      "id": 34868836,
+      "name": "SooKawa"
+    },
+    "player6": {
+      "id": 18202514,
+      "name": "Agatem"
+    },
+    "player7": {
+      "id": 15049805,
+      "name": "MeiFTW"
+    },
+    "player8": {
+      "id": 21412869,
+      "name": "Pinwi_"
+    }
+  },
+  {
+    "teamName": "Sweden",
+    "ISO3166Alpha2": "SE",
+    "acronym": "SE",
+    "seed": 0,
+    "player1": {
+      "id": 14490034,
+      "name": "FaZe_Terry"
+    },
+    "player2": {
+      "id": 13639886,
+      "name": "uge69chin2"
+    },
+    "player3": {
+      "id": 18731109,
+      "name": "wowblixt123"
+    },
+    "player4": {
+      "id": 3093047,
+      "name": "AnteeeK"
+    },
+    "player5": {
+      "id": 15095933,
+      "name": "Hated Player"
+    },
+    "player6": {
+      "id": 9315589,
+      "name": "Pompeijwag"
+    },
+    "player7": {
+      "id": 12108301,
+      "name": "Gurkenmann"
+    },
+    "player8": {
+      "id": 12708052,
+      "name": "Blonk_"
+    }
+  },
+  {
+    "teamName": "Sweden B",
+    "ISO3166Alpha2": "SE",
+    "acronym": "SE B",
+    "seed": 0,
+    "player1": {
+      "id": 11570788,
+      "name": "Trixter"
+    },
+    "player2": {
+      "id": 18656227,
+      "name": "TeddeMedT"
+    },
+    "player3": {
+      "id": 11914360,
+      "name": "ElmaR"
+    },
+    "player4": {
+      "id": 10735273,
+      "name": "BlankTep"
+    },
+    "player5": {
+      "id": 24029229,
+      "name": "sole"
+    },
+    "player6": {
+      "id": 16075789,
+      "name": "Oppenheimer"
+    },
+    "player7": {
+      "id": 4773731,
+      "name": "PhrogCat"
+    },
+    "player8": {
+      "id": 25805549,
+      "name": "aurorrae"
+    }
+  },
+  {
+    "teamName": "Switzerland",
+    "ISO3166Alpha2": "CH",
+    "acronym": "CH",
+    "seed": 0,
+    "player1": {
+      "id": 19680480,
+      "name": "xeladir"
+    },
+    "player2": {
+      "id": 14227494,
+      "name": "Kayamori Ruka"
+    },
+    "player3": {
+      "id": 4715598,
+      "name": "kokonokokoro"
+    },
+    "player4": {
+      "id": 9626482,
+      "name": "eneP"
+    },
+    "player5": {
+      "id": 12195496,
+      "name": "Zacatel"
+    },
+    "player6": {
+      "id": 19615728,
+      "name": "UwU if"
+    },
+    "player7": {
+      "id": 10731095,
+      "name": "gg_boi"
+    },
+    "player8": {
+      "id": 9932247,
+      "name": "dotPyox"
+    }
+  },
+  {
+    "teamName": "Türkiye",
+    "ISO3166Alpha2": "TR",
+    "acronym": "TR",
+    "seed": 0,
+    "player1": {
+      "id": 10987034,
+      "name": "Drestau"
+    },
+    "player2": {
+      "id": 18349668,
+      "name": "Aeghil"
+    },
+    "player3": {
+      "id": 15333513,
+      "name": "Zybit"
+    },
+    "player4": {
+      "id": 15439690,
+      "name": "Kiairi"
+    },
+    "player5": {
+      "id": 21053038,
+      "name": "Lnk"
+    },
+    "player6": {
+      "id": 25453131,
+      "name": "Litmus_"
+    },
+    "player7": {
+      "id": 9319605,
+      "name": "Rosaitty"
+    },
+    "player8": {
+      "id": 7354243,
+      "name": "mostiza"
+    }
+  },
+  {
+    "teamName": "Türkiye B",
+    "ISO3166Alpha2": "TR",
+    "acronym": "TR B",
+    "seed": 0,
+    "player1": {
+      "id": 24421391,
+      "name": "tadashiosu"
+    },
+    "player2": {
+      "id": 17048466,
+      "name": "Piince"
+    },
+    "player3": {
+      "id": 32029930,
+      "name": "TReminTR13"
+    },
+    "player4": {
+      "id": 17760960,
+      "name": "getsplited"
+    },
+    "player5": {
+      "id": 24326661,
+      "name": "memocantr1"
+    },
+    "player6": {
+      "id": 34618819,
+      "name": "babapro1313"
+    },
+    "player7": {
+      "id": 37490087,
+      "name": "Clawren"
+    },
+    "player8": {
+      "id": 26015902,
+      "name": "yeyygitalp"
+    }
+  },
+  {
+    "teamName": "Ukraine",
+    "ISO3166Alpha2": "UA",
+    "acronym": "UA",
+    "seed": 0,
+    "player1": {
+      "id": 15793734,
+      "name": "APTEM"
+    },
+    "player2": {
+      "id": 9027396,
+      "name": "Kazuki-"
+    },
+    "player3": {
+      "id": 14381877,
+      "name": "L1Only"
+    },
+    "player4": {
+      "id": 19002524,
+      "name": "Kripton5675"
+    },
+    "player5": {
+      "id": 20109934,
+      "name": "your cute gf"
+    },
+    "player6": {
+      "id": 15952436,
+      "name": "shee"
+    },
+    "player7": {
+      "id": 14080562,
+      "name": "KorJayden"
+    },
+    "player8": {
+      "id": 11351901,
+      "name": "makemymind"
+    }
+  },
+  {
+    "teamName": "Ukraine B",
+    "ISO3166Alpha2": "UA",
+    "acronym": "UA B",
+    "seed": 0,
+    "player1": {
+      "id": 16881410,
+      "name": "Alyaho"
+    },
+    "player2": {
+      "id": 21447496,
+      "name": "wannabe_ritsu"
+    },
+    "player3": {
+      "id": 27907457,
+      "name": "Danzi1"
+    },
+    "player4": {
+      "id": 14861477,
+      "name": "sheva0"
+    },
+    "player5": {
+      "id": 13770689,
+      "name": "Watari ProMax"
+    },
+    "player6": {
+      "id": 22470873,
+      "name": "stenc"
+    },
+    "player7": {
+      "id": 37869082,
+      "name": "Fleit"
+    },
+    "player8": {
+      "id": 17093997,
+      "name": "BurnThisMoment"
+    }
+  },
+  {
+    "teamName": "Ukraine C",
+    "ISO3166Alpha2": "UA",
+    "acronym": "UA C",
+    "seed": 0,
+    "player1": {
+      "id": 11355908,
+      "name": "misericorde"
+    },
+    "player2": {
+      "id": 17346663,
+      "name": "- Paradoks -"
+    },
+    "player3": {
+      "id": 21553785,
+      "name": "KYDZAGA"
+    },
+    "player4": {
+      "id": 28285968,
+      "name": "deridray"
+    },
+    "player5": {
+      "id": 15073175,
+      "name": "OneBDikover"
+    },
+    "player6": {
+      "id": 12883100,
+      "name": "VolodEYA"
+    },
+    "player7": {
+      "id": 11837504,
+      "name": "whoyasker"
+    },
+    "player8": {
+      "id": 9319233,
+      "name": "Zelretch"
+    }
+  },
+  {
+    "teamName": "United Kingdom",
+    "ISO3166Alpha2": "GB",
+    "acronym": "GB",
+    "seed": 0,
+    "player1": {
+      "id": 11064202,
+      "name": "Umaroth"
+    },
+    "player2": {
+      "id": 32291902,
+      "name": "Shamoui"
+    },
+    "player3": {
+      "id": 32555216,
+      "name": "DeepfriedBoshy"
+    },
+    "player4": {
+      "id": 16218750,
+      "name": "Humsterlol"
+    },
+    "player5": {
+      "id": 16681798,
+      "name": "jas_"
+    },
+    "player6": {
+      "id": 6825847,
+      "name": "Niuex"
+    },
+    "player7": {
+      "id": 12140025,
+      "name": "Silva"
+    },
+    "player8": {
+      "id": 12818378,
+      "name": "metalface"
+    }
+  },
+  {
+    "teamName": "United Kingdom B",
+    "ISO3166Alpha2": "GB",
+    "acronym": "GB B",
+    "seed": 0,
+    "player1": {
+      "id": 28560227,
+      "name": "notverypog"
+    },
+    "player2": {
+      "id": 17468189,
+      "name": "kirbrisun"
+    },
+    "player3": {
+      "id": 19141386,
+      "name": "Pulsing"
+    },
+    "player4": {
+      "id": 11443492,
+      "name": "EliteRain"
+    },
+    "player5": {
+      "id": 25017115,
+      "name": "Suntorne"
+    },
+    "player6": {
+      "id": 10948739,
+      "name": "Dragonfire0512"
+    },
+    "player7": {
+      "id": 4010354,
+      "name": "idealnettles"
+    },
+    "player8": {
+      "id": 21362130,
+      "name": "-Matty"
+    }
+  },
+  {
+    "teamName": "United Kingdom C",
+    "ISO3166Alpha2": "GB",
+    "acronym": "GB C",
+    "seed": 0,
+    "player1": {
+      "id": 16557587,
+      "name": "Annaki"
+    },
+    "player2": {
+      "id": 35787837,
+      "name": "bomite"
+    },
+    "player3": {
+      "id": 34411069,
+      "name": "[honse]"
+    },
+    "player4": {
+      "id": 6388387,
+      "name": "Goombs"
+    },
+    "player5": {
+      "id": 23681294,
+      "name": "Deaccing"
+    },
+    "player6": {
+      "id": 11281179,
+      "name": "BROWN1ES"
+    },
+    "player7": {
+      "id": 20301125,
+      "name": "LemonBread741"
+    },
+    "player8": {
+      "id": 9594849,
+      "name": "unheard"
+    }
+  }
 ]

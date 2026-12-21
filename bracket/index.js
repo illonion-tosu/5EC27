@@ -1,7 +1,6 @@
-import { loadTeams, findTeam } from "../_shared/core/data.js"
+import { loadTeams, getTeamFlagCode, getTeamAcronym } from "../_shared/core/data.js"
+import { loadLeagueData as loadLeagueRows } from "../_shared/core/league-data.js"
 import { getCookie, getFlagPath } from "../_shared/core/utils.js"
-
-loadTeams()
 
 // The outgoing bracket fades out, then the incoming one fades in. Total transition = FADE_OUT_MS + FADE_IN_MS
 const FADE_OUT_MS = 500
@@ -9,6 +8,22 @@ const FADE_IN_MS = 500
 const DEFAULT_HOLD_SECONDS = 15
 const VIEWS = ["upper", "lower"]
 const LEAGUES = ["major", "minor"]
+
+const BEST_OF_BY_ROUND = {
+    "round-of-16": 9,
+    quarterfinals: 11,
+    semifinals: 11,
+    finals: 13,
+    grandfinals: 13,
+    "lower-bracket-finals": 13,
+}
+
+function getWinningScore(round) {
+    const key = Object.keys(BEST_OF_BY_ROUND).find(name =>
+        round === name || round.startsWith(`${name}-`)
+    )
+    return key ? Math.ceil(BEST_OF_BY_ROUND[key] / 2) : null
+}
 
 /**
  * Each round is the CSS class that positions it (see style.css)
@@ -39,13 +54,8 @@ const BRACKET_LAYOUT = {
  * @param {"major"|"minor"} league
  */
 async function loadLeagueData(league) {
-    const res = await fetch(league === "major" ?
-        "https://script.google.com/macros/s/AKfycbyyHaGAWbMahKLJTsM2kRTL2iXBw2fl37H5iPc4mGYY9XKdKef00UAc4rt9oXWWsUS5/exec" :
-        "https://script.google.com/macros/s/AKfycbymvHNpWW5lPuUffQCi022g-DX9K9JtRVulP7zF1DTzHQDcROVZpQdSPJ5dBGrRKjgn/exec",
-        { cache: "no-store" }
-    )
-    if (!res.ok) throw new Error(`Request failed: ${res.status}`)
-    const data = await res.json()
+    const data = await loadLeagueRows(league, "bracket")
+    if (!Array.isArray(data)) throw new TypeError("Bracket data must be an array")
     return data.filter(row => typeof row.round === "number")
 }
 
@@ -54,11 +64,12 @@ const matchElements = new Map()
 /**
  * Creates a match container and registers its elements against the match ID
  * @param {number} matchId
+ * @param {string} round
  * @returns {$element} Match container
  */
-function createMatch(matchId) {
+function createMatch(matchId, round) {
     const createTeam = teamNumber => $("<div>", { class: `team-container team-${teamNumber}-container` }).append(
-        $("<div>", { class: "team-left-information"}).append(
+        $("<div>", { class: "team-left-information" }).append(
             $("<img>", { class: "team-flag", src: "" }),
             $("<div>", { class: "team-name" }),
         ),
@@ -72,6 +83,7 @@ function createMatch(matchId) {
     )
 
     matchElements.set(matchId, {
+        winningScore: getWinningScore(round),
         $names: $match.find(".team-name"),
         $scores: $match.find(".team-score"),
         $flags: $match.find(".team-flag")
@@ -83,7 +95,7 @@ function createMatch(matchId) {
 for (const [view, rounds] of Object.entries(BRACKET_LAYOUT)) {
     const $view = $(`.bracket-view[data-bracket="${view}"]`)
     for (const { round, matchIds } of rounds) {
-        $view.append($("<div>", { class: `bracket-round ${round}` }).append(matchIds.map(createMatch)))
+        $view.append($("<div>", { class: `bracket-round ${round}` }).append(matchIds.map(id => createMatch(id, round))))
     }
 }
 
@@ -98,15 +110,20 @@ function setMatch(matchId, { team1 = "", team2 = "", score1 = "", score2 = "" } 
     const match = matchElements.get(Number(matchId))
     if (!match) return
 
-    const team1Data = findTeam(team1)
-    const team2Data = findTeam(team2)
-
-    match.$flags.eq(0).attr("src", team1 ? getFlagPath(team1Data?.ISO3166Alpha2) : "")
-    match.$flags.eq(1).attr("src", team2 ? getFlagPath(team2Data?.ISO3166Alpha2) : "")
-    match.$names.eq(0).text(team1Data?.ISO3166Alpha2 ?? "")
-    match.$names.eq(1).text(team2Data?.ISO3166Alpha2 ?? "")
-    match.$scores.eq(0).text(score1)
-    match.$scores.eq(1).text(score2)
+    const teams = [team1, team2]
+    teams.forEach((team, index) => {
+        const code = getTeamFlagCode(team)
+        const $flag = match.$flags.eq(index)
+        if (code) $flag.attr("src", getFlagPath(code)).show()
+        else $flag.removeAttr("src").hide()
+        match.$names.eq(index).text(getTeamAcronym(team))
+    })
+    const scores = [score1, score2]
+    scores.forEach((score, index) => {
+        const value = Number(score)
+        const isWinner = match.winningScore !== null && Number.isInteger(value) && value >= match.winningScore
+        match.$scores.eq(index).text(score).toggleClass("win", isWinner)
+    })
 }
 
 /**
@@ -334,4 +351,6 @@ $holdSecondsInput.on("change", () => {
 
 // Start
 showView(VIEWS[0])
-setLeague(settings.league)
+loadTeams()
+    .catch(error => console.error("Failed to load teams", error))
+    .finally(() => setLeague(settings.league))

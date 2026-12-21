@@ -37,7 +37,29 @@ export async function loadTeams() {
  * @returns {object} Returns object based on team name
  */
 export function findTeam(teamName) {
-    return teams.find(team => team.teamName === teamName)
+    const name = String(teamName ?? "").trim().toLowerCase()
+    return teams.find(team => String(team.teamName).trim().toLowerCase() === name)
+}
+
+/** Returns the country code used for flag images. */
+export function getTeamFlagCode(teamName, fallback = "") {
+    const name = String(teamName ?? "").trim()
+    const code = findTeam(name)?.ISO3166Alpha2 || fallback || name.match(/^([a-z]{2})(?:\s+[bc])?$/i)?.[1]
+    return String(code || "").toUpperCase()
+}
+
+/** Returns the B or C designation, if present. */
+export function getTeamSuffix(teamName) {
+    const team = findTeam(teamName)
+    return String(team?.acronym || teamName || "").trim().match(/\s([bc])$/i)?.[1].toUpperCase() || ""
+}
+
+/** Returns the label displayed beside a team's flag. */
+export function getTeamAcronym(teamName, fallbackFlag = "") {
+    const team = findTeam(teamName)
+    if (team?.acronym) return team.acronym
+    const code = getTeamFlagCode(teamName, fallbackFlag)
+    return code ? [code, getTeamSuffix(teamName)].filter(Boolean).join(" ") : String(teamName ?? "").trim()
 }
 
 /**
