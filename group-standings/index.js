@@ -104,7 +104,7 @@ function createTable(group, teams) {
     createTeamCell($row, team)
     createCell($row, getWinsLosses(team))
     createCell($row, team.pointDifference ?? team.pd)
-    createCell($row, team.seed)
+    createCell($row, `#${team.seed}`)
     $body.append($row)
   }
 
