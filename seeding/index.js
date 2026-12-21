@@ -38,7 +38,12 @@ const dt1ScoresContainerEl = $("#dt1-scores-container")
 const dt2ScoresContainerEl = $("#dt2-scores-container")
 const dt3ScoresContainerEl = $("#dt3-scores-container")
 const scoresSummary = $(".scores-summary")
-const ALL_MOD_IDS = [ "nm1", "nm2", "nm3", "nm4", "nm5", "hd1", "hd2", "hr1", "hr2", "dt1", "dt2", "dt3" ]
+const ALL_MOD_IDS = ["nm1", "nm2", "nm3", "nm4", "nm5", "hd1", "hd2", "hr1", "hr2", "dt1", "dt2", "dt3"]
+
+function formatPreviousNumber(value) {
+    const number = Number(value)
+    return Number.isInteger(number) && number > 0 ? `#${number}` : "—"
+}
 
 /**
  * Displays all of the data shown on the overlay
@@ -48,16 +53,25 @@ function displayData() {
 
     // Team information
     teamFlagEl.attr("src", getFlagPath(currentTeam.ISO3166Alpha2))
+    teamFlagEl.prop("hidden", false)
     teamNameEl.text(currentTeam.teamName)
     seedNumberEl.text(`#${currentTeam.seed}`)
 
     // Last Year Information
-    lastYearPlacementEl.text(`#${currentTeam.lastYearPlacement}`)
-    lastYearSeedEl.text(`#${currentTeam.lastYearSeed}`)
+    lastYearPlacementEl.text(currentTeam.lastYearPlacement ?? "-")
+    lastYearSeedEl.text(formatPreviousNumber(currentTeam.lastYearSeed))
 
     // Set all information regarding the players
     for (let i = 0; i < 8; i++) {
         const currentPlayer = currentTeam[`player${i + 1}`]
+        if (!currentPlayer) {
+            playerContainerEl.children().eq(i).text("")
+            rankContainerEl.children().eq(i).text("")
+            for (const modId of ALL_MOD_IDS) {
+                $(`#${modId}-scores-container`).children().eq(i).text("")
+            }
+            continue
+        }
         playerContainerEl.children().eq(i).text(currentPlayer.name)
         rankContainerEl.children().eq(i).text(currentPlayer.rank)
         nm1ScoresContainerEl.children().eq(i).text(currentPlayer.nm1Score.toLocaleString())
@@ -92,11 +106,11 @@ function displayData() {
         scoresSumamryEl.removeClass('scores-summary-second')
         scoresSumamryEl.removeClass('scores-summary-first')
 
-        switch(teamRank) {
+        switch (teamRank) {
             case 3:
                 scoresSumamryEl.addClass('scores-summary-third')
                 break
-            case 2: 
+            case 2:
                 scoresSumamryEl.addClass('scores-summary-second')
                 break
             case 1:
@@ -111,7 +125,7 @@ const nextTeamEl = $("#next-team")
 const previousTeamEl = $("#previous-team")
 
 // When DOM is ready
-$(function(){
+$(function () {
     nextTeamEl.on("click", () => { clickEvent("plus") })
     previousTeamEl.on("click", () => { clickEvent("minus") })
 })
