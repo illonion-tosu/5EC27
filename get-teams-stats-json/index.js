@@ -13,6 +13,10 @@ async function submit() {
 
         const cells = lines[i].split("\t").map(cell => cell.trim())
         const cell = index => cells[index] ?? ""
+        const previousNumber = index => {
+            const value = Number(cell(index))
+            return Number.isInteger(value) && value > 0 ? value : null
+        }
         const player = index => {
             if (!cell(index)) return
 
@@ -45,8 +49,8 @@ async function submit() {
             "teamName": cell(0),
             "ISO3166Alpha2": cell(1).toUpperCase(),
             "seed": Number(cell(2)),
-            "lastYearSeed": Number(cell(3)),
-            "lastYearPlacement": Number(cell(4)),
+            "lastYearSeed": previousNumber(3),
+            "lastYearPlacement": cell(4) || null,
             "player1": player(5),
             "player2": player(6),
             "player3": player(7),
