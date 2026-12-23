@@ -80,6 +80,8 @@ async function getBeatmaps() {
         beatmap.order = allBeatmaps[i].order
         beatmap.isCustom = allBeatmaps[i].isCustom
         beatmap.isOriginal = allBeatmaps[i].isOriginal
+        beatmap.EZMultiplier = allBeatmaps[i].EZMultiplier
+        beatmap.EZHDMultiplier = allBeatmaps[i].EZHDMultiplier
 
         allBeatmapsJson.push(beatmap)
     }
