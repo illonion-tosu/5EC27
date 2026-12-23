@@ -79,3 +79,31 @@ export function getModDetails(cs, ar, od, hp, bpm, len, mod) {
 export function getFlagPath(countryCode) {
     return `../_shared/assets/flags/${countryCode}.png`
 }
+
+/**
+ * Sums each team's scores
+ * On FM maps, EZ scores are multiplied by the map's EZMultiplier (a tournament rule, not a bug)
+ * @param {Array<Object>} clients - data.tourney.clients
+ * @param {Object|undefined} mappoolBeatmap - The current mappool entry, if any
+ * @returns {{left: number, right: number}}
+ */
+export function calculateTeamScores(clients, mappoolBeatmap) {
+    const scores = { left: 0, right: 0 }
+    const applyEZHDMultiplier = (mappoolBeatmap?.mod === "FM" || mappoolBeatmap?.mod === "TB") && mappoolBeatmap.EZHDMultiplier
+    const applyEZMultiplier = (mappoolBeatmap?.mod === "FM" || mappoolBeatmap?.mod === "TB") && mappoolBeatmap.EZMultiplier
+
+    for (const client of clients) {
+        let score = client.play.score
+        
+        if (applyEZHDMultiplier && client.play.mods.name.includes("EZ") && client.play.mods.name.includes("HD")) {
+            score *= mappoolBeatmap.EZHDMultiplier
+        } else if (applyEZMultiplier && client.play.mods.name.includes("EZ")) {
+            score *= mappoolBeatmap.EZMultiplier
+        }
+
+        if (client.team === "left") scores.left += score
+        else scores.right += score
+    }
+
+    return scores
+}
