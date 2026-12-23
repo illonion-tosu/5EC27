@@ -1,5 +1,5 @@
 import { loadBeatmaps, findBeatmap, loadTeams, findTeam } from "../_shared/core/data.js"
-import { getCookie, getModDetails, setLengthDisplay, getFlagPath } from "../_shared/core/utils.js"
+import { getCookie, getModDetails, setLengthDisplay, getFlagPath, calculateTeamScores } from "../_shared/core/utils.js"
 import { createTosuWsSocket } from "../_shared/core/websocket.js"
 import { renderStars, toggleStarContainers } from "../_shared/core/stars.js"
 
@@ -186,30 +186,6 @@ const countUpOptions = { useEasing: true, useGrouping: true, separator: ",", dec
 const animations = {
     scoreLeft: new CountUp($scoreLeft[0], 0, 0, 0, 0.2, countUpOptions),
     scoreRight: new CountUp($scoreRight[0], 0, 0, 0, 0.2, countUpOptions),
-}
-
-/**
- * Sums each team's scores
- * On FM maps, EZ scores are multiplied by the map's EZMultiplier (a tournament rule, not a bug)
- * @param {Array<Object>} clients - data.tourney.clients
- * @param {Object|undefined} mappoolBeatmap - The current mappool entry, if any
- * @returns {{left: number, right: number}}
- */
-function calculateTeamScores(clients, mappoolBeatmap) {
-    const scores = { left: 0, right: 0 }
-    const applyEZMultiplier = mappoolBeatmap?.mod === "FM" && mappoolBeatmap.EZMultiplier
-
-    for (const client of clients) {
-        let score = client.play.score
-        if (applyEZMultiplier && client.play.mods.name.includes("EZ")) {
-            score *= mappoolBeatmap.EZMultiplier
-        }
-
-        if (client.team === "left") scores.left += score
-        else scores.right += score
-    }
-
-    return scores
 }
 
 /**
