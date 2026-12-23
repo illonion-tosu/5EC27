@@ -94,13 +94,10 @@ export function calculateTeamScores(clients, mappoolBeatmap) {
 
     for (const client of clients) {
         let score = client.play.score
-        let multiplierApplied = false
+        
         if (applyEZHDMultiplier && client.play.mods.name.includes("EZ") && client.play.mods.name.includes("HD")) {
             score *= mappoolBeatmap.EZHDMultiplier
-            multiplierApplied = true
-        }
-
-        if (applyEZMultiplier && client.play.mods.name.includes("EZ") && !multiplierApplied) {
+        } else if (applyEZMultiplier && client.play.mods.name.includes("EZ")) {
             score *= mappoolBeatmap.EZMultiplier
         }
 
