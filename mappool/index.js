@@ -140,6 +140,7 @@ let enableAutoAdvance = false
 function switchAutoAdvance() {
     enableAutoAdvance = !enableAutoAdvance
     $autoAdvanceButton.text(`AUTO ADVANCE: ${enableAutoAdvance ? "ON" : "OFF"}`)
+    if (!enableAutoAdvance) cancelSceneTransition()
 }
 
 /**
@@ -856,35 +857,43 @@ function hideAutoAdvanceTimer() {
     $autoAdvanceTimerContainer.css('opacity', '0')
 }
 
-function scheduleSceneTransition(targetSceneName, delayMs) {
+function cancelSceneTransition() {
     clearTimeout(sceneTransitionTimeoutID)
-
-    // Stop the previous countdown so two animations don't fight over the same element
     autoAdvanceCountUp?.reset()
     autoAdvanceCountUp = undefined
+    hideAutoAdvanceTimer()
+}
+
+function scheduleSceneTransition(targetSceneName, delayMs) {
+    cancelSceneTransition()
 
     sceneTransitionTimeoutID = setTimeout(() => {
-        obsGetCurrentScene((currentScene) => {
-            hideAutoAdvanceTimer()
-            if (currentScene.name === targetSceneName) return
-            obsSetCurrentScene(targetSceneName)
+        // Re-check for a winner, in case the stars updated during the countdown
+        let target = targetSceneName
+        const { redStarCount, blueStarCount, firstTo } = getStarCount()
+        const needed = Number(firstTo) || totalPicks
+        if (target === MAPPOOL_SCENE_NAME && Math.max(Number(redStarCount), Number(blueStarCount)) >= needed) {
+            target = WINNER_SCENE_NAME
+        }
+
+        hideAutoAdvanceTimer()
+        obsGetCurrentScene(currentScene => {
+            if (currentScene.name !== target) obsSetCurrentScene(target)
         })
     }, delayMs)
 
-    // No countdown for an immediate switch (CountUp turns a duration of 0 into 2 seconds)
-    if (delayMs <= 0) {
-        hideAutoAdvanceTimer()
-        return
-    }
+    if (delayMs <= 0) return
 
-    autoAdvanceCountUp = new CountUp('autoAdvanceTimerTime',
-        delayMs / 1000,
-        0,
-        1,
-        delayMs / 1000,
-        {useEasing: false, suffix: 's'}
-    )
+    autoAdvanceCountUp = new CountUp('autoAdvanceTimerTime', delayMs / 1000, 0, 1, delayMs / 1000,
+        { useEasing: false, suffix: 's' })
     autoAdvanceCountUp.start()
     $autoAdvanceTimerContainer.css('opacity', '1')
     $autoAdvanceTimerLabel.text(`Switching to ${targetSceneName} in`)
 }
+
+// Any scene change cancels a pending switch and moves the highlight
+window.addEventListener("obsSceneChanged", event => {
+    cancelSceneTransition()
+    $(".active-scene").removeClass("active-scene")
+    $(document.getElementById(`scene__${event.detail.name}`)).addClass("active-scene")
+})
