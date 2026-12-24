@@ -549,6 +549,29 @@ function toggleStarControl() {
 
     // Force a fresh override with the next client data
     lastClientStars = null
+
+    if (!isClient) restoreDefaultBestOf()
+}
+
+/**
+ * Re-renders the stars using the round's original best-of.
+ * Scores are capped at the original first-to, in case the client's BO was larger.
+ * Does nothing if the round hasn't loaded or wasn't recognised.
+ */
+function restoreDefaultBestOf() {
+    if (!totalPicks) return
+
+    const bestOf = totalPicks * 2 - 1
+    const { redStarCount, blueStarCount } = getStarCount()
+
+    setStarCounts(
+        Math.min(Number(redStarCount), totalPicks),
+        Math.min(Number(blueStarCount), totalPicks),
+        bestOf,
+        $teamStarContainerLeft,
+        $teamStarContainerRight
+    )
+    setWinnerTeamFromStars()
 }
 
 // Mappool override section
