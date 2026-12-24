@@ -3,7 +3,7 @@
     "teamName": "Austria",
     "ISO3166Alpha2": "AT",
     "acronym": "AT",
-    "seed": 0,
+    "seed": 22,
     "player1": {
       "id": 18775526,
       "name": "studya"
@@ -41,7 +41,7 @@
     "teamName": "Austria B",
     "ISO3166Alpha2": "AT",
     "acronym": "AT B",
-    "seed": 0,
+    "seed": 30,
     "player1": {
       "id": 12639976,
       "name": "VivianBanshee"
@@ -79,7 +79,7 @@
     "teamName": "Austria C",
     "ISO3166Alpha2": "AT",
     "acronym": "AT C",
-    "seed": 0,
+    "seed": 32,
     "player1": {
       "id": 31713010,
       "name": "Maiyk"
@@ -117,7 +117,7 @@
     "teamName": "Belarus",
     "ISO3166Alpha2": "BY",
     "acronym": "BY",
-    "seed": 0,
+    "seed": 18,
     "player1": {
       "id": 11634735,
       "name": "PahaPlay"
@@ -155,7 +155,7 @@
     "teamName": "Belarus B",
     "ISO3166Alpha2": "BY",
     "acronym": "BY B",
-    "seed": 0,
+    "seed": 20,
     "player1": {
       "id": 17284832,
       "name": "bardyur21"
@@ -193,7 +193,7 @@
     "teamName": "Belarus C",
     "ISO3166Alpha2": "BY",
     "acronym": "BY C",
-    "seed": 0,
+    "seed": 35,
     "player1": {
       "id": 18030717,
       "name": "Monreale"
@@ -231,7 +231,7 @@
     "teamName": "BeLux",
     "ISO3166Alpha2": "BX",
     "acronym": "BX",
-    "seed": 0,
+    "seed": 16,
     "player1": {
       "id": 8456924,
       "name": "megafasator"
@@ -269,7 +269,7 @@
     "teamName": "BeLux B",
     "ISO3166Alpha2": "BX",
     "acronym": "BX B",
-    "seed": 0,
+    "seed": 31,
     "player1": {
       "id": 22608407,
       "name": "Drippy fox"
@@ -307,7 +307,7 @@
     "teamName": "Czechia",
     "ISO3166Alpha2": "CZ",
     "acronym": "CZ",
-    "seed": 0,
+    "seed": 8,
     "player1": {
       "id": 14359594,
       "name": "Fordor"
@@ -345,7 +345,7 @@
     "teamName": "Denmark",
     "ISO3166Alpha2": "DK",
     "acronym": "DK",
-    "seed": 0,
+    "seed": 19,
     "player1": {
       "id": 19132590,
       "name": "tjukas"
@@ -383,7 +383,7 @@
     "teamName": "Denmark B",
     "ISO3166Alpha2": "DK",
     "acronym": "DK B",
-    "seed": 0,
+    "seed": 36,
     "player1": {
       "id": 11485703,
       "name": "Drayko"
@@ -421,7 +421,7 @@
     "teamName": "Estonia",
     "ISO3166Alpha2": "EE",
     "acronym": "EE",
-    "seed": 0,
+    "seed": 14,
     "player1": {
       "id": 21697571,
       "name": "plutodot"
@@ -459,7 +459,7 @@
     "teamName": "Estonia B",
     "ISO3166Alpha2": "EE",
     "acronym": "EE B",
-    "seed": 0,
+    "seed": 37,
     "player1": {
       "id": 6338491,
       "name": "Psycannalise"
@@ -497,7 +497,7 @@
     "teamName": "Ex-Yugoslavia",
     "ISO3166Alpha2": "EX",
     "acronym": "EX",
-    "seed": 0,
+    "seed": 13,
     "player1": {
       "id": 17246841,
       "name": "MarkoXDDD"
@@ -535,7 +535,7 @@
     "teamName": "Finland",
     "ISO3166Alpha2": "FI",
     "acronym": "FI",
-    "seed": 0,
+    "seed": 14,
     "player1": {
       "id": 21744112,
       "name": "bubuo"
@@ -573,7 +573,7 @@
     "teamName": "Finland B",
     "ISO3166Alpha2": "FI",
     "acronym": "FI B",
-    "seed": 0,
+    "seed": 17,
     "player1": {
       "id": 8873753,
       "name": "jonttu45"
@@ -611,7 +611,7 @@
     "teamName": "Finland C",
     "ISO3166Alpha2": "FI",
     "acronym": "FI C",
-    "seed": 0,
+    "seed": 28,
     "player1": {
       "id": 6962961,
       "name": "kimi321"
@@ -649,7 +649,7 @@
     "teamName": "France",
     "ISO3166Alpha2": "FR",
     "acronym": "FR",
-    "seed": 0,
+    "seed": 7,
     "player1": {
       "id": 13579528,
       "name": "Hyuras"
@@ -687,7 +687,7 @@
     "teamName": "France B",
     "ISO3166Alpha2": "FR",
     "acronym": "FR B",
-    "seed": 0,
+    "seed": 1,
     "player1": {
       "id": 13963691,
       "name": "Drakkles"
@@ -725,7 +725,7 @@
     "teamName": "France C",
     "ISO3166Alpha2": "FR",
     "acronym": "FR C",
-    "seed": 0,
+    "seed": 8,
     "player1": {
       "id": 7365196,
       "name": "Nos_If"
@@ -763,7 +763,7 @@
     "teamName": "Germany",
     "ISO3166Alpha2": "DE",
     "acronym": "DE",
-    "seed": 0,
+    "seed": 2,
     "player1": {
       "id": 28663011,
       "name": "ShiohriMyLove"
@@ -801,7 +801,7 @@
     "teamName": "Germany B",
     "ISO3166Alpha2": "DE",
     "acronym": "DE B",
-    "seed": 0,
+    "seed": 3,
     "player1": {
       "id": 7507315,
       "name": "Dasoecwkoh"
@@ -839,7 +839,7 @@
     "teamName": "Germany C",
     "ISO3166Alpha2": "DE",
     "acronym": "DE C",
-    "seed": 0,
+    "seed": 7,
     "player1": {
       "id": 22274187,
       "name": "shinuya"
@@ -877,7 +877,7 @@
     "teamName": "Greece",
     "ISO3166Alpha2": "GR",
     "acronym": "GR",
-    "seed": 0,
+    "seed": 24,
     "player1": {
       "id": 20163454,
       "name": "Double_"
@@ -915,7 +915,7 @@
     "teamName": "Hungary",
     "ISO3166Alpha2": "HU",
     "acronym": "HU",
-    "seed": 0,
+    "seed": 23,
     "player1": {
       "id": 13213052,
       "name": "Hirvaaad"
@@ -953,7 +953,7 @@
     "teamName": "Hungary B",
     "ISO3166Alpha2": "HU",
     "acronym": "HU B",
-    "seed": 0,
+    "seed": 26,
     "player1": {
       "id": 14540907,
       "name": "Ninaa"
@@ -1029,7 +1029,7 @@
     "teamName": "Ireland",
     "ISO3166Alpha2": "IE",
     "acronym": "IE",
-    "seed": 0,
+    "seed": 24,
     "player1": {
       "id": 11332703,
       "name": "PoSharTo"
@@ -1067,7 +1067,7 @@
     "teamName": "Ireland B",
     "ISO3166Alpha2": "IE",
     "acronym": "IE B",
-    "seed": 0,
+    "seed": 34,
     "player1": {
       "id": 5895059,
       "name": "Howlism"
@@ -1105,7 +1105,7 @@
     "teamName": "Italy",
     "ISO3166Alpha2": "IT",
     "acronym": "IT",
-    "seed": 0,
+    "seed": 15,
     "player1": {
       "id": 11007852,
       "name": "Poof"
@@ -1143,7 +1143,7 @@
     "teamName": "Italy B",
     "ISO3166Alpha2": "IT",
     "acronym": "IT B",
-    "seed": 0,
+    "seed": 18,
     "player1": {
       "id": 10021819,
       "name": "Minion24"
@@ -1181,7 +1181,7 @@
     "teamName": "Kazakhstan",
     "ISO3166Alpha2": "KZ",
     "acronym": "KZ",
-    "seed": 0,
+    "seed": 5,
     "player1": {
       "id": 17532897,
       "name": "OfFCourse_"
@@ -1219,7 +1219,7 @@
     "teamName": "Kazakhstan B",
     "ISO3166Alpha2": "KZ",
     "acronym": "KZ B",
-    "seed": 0,
+    "seed": 10,
     "player1": {
       "id": 36008937,
       "name": "frozi4ka1945"
@@ -1257,7 +1257,7 @@
     "teamName": "Kazakhstan C",
     "ISO3166Alpha2": "KZ",
     "acronym": "KZ C",
-    "seed": 0,
+    "seed": 27,
     "player1": {
       "id": 25735838,
       "name": "Ramside"
@@ -1295,7 +1295,7 @@
     "teamName": "Latvia",
     "ISO3166Alpha2": "LV",
     "acronym": "LV",
-    "seed": 0,
+    "seed": 30,
     "player1": {
       "id": 5055325,
       "name": "goodfy"
@@ -1333,7 +1333,7 @@
     "teamName": "Lithuania",
     "ISO3166Alpha2": "LT",
     "acronym": "LT",
-    "seed": 0,
+    "seed": 21,
     "player1": {
       "id": 14445167,
       "name": "goldenjump"
@@ -1371,7 +1371,7 @@
     "teamName": "Netherlands",
     "ISO3166Alpha2": "NL",
     "acronym": "NL",
-    "seed": 0,
+    "seed": 6,
     "player1": {
       "id": 21586994,
       "name": "Heavymetal4life"
@@ -1409,7 +1409,7 @@
     "teamName": "Netherlands B",
     "ISO3166Alpha2": "NL",
     "acronym": "NL B",
-    "seed": 0,
+    "seed": 15,
     "player1": {
       "id": 419705,
       "name": "Synchrostar"
@@ -1447,7 +1447,7 @@
     "teamName": "Norway",
     "ISO3166Alpha2": "NO",
     "acronym": "NO",
-    "seed": 0,
+    "seed": 17,
     "player1": {
       "id": 20373027,
       "name": "Laurus"
@@ -1485,7 +1485,7 @@
     "teamName": "Norway B",
     "ISO3166Alpha2": "NO",
     "acronym": "NO B",
-    "seed": 0,
+    "seed": 33,
     "player1": {
       "id": 12292635,
       "name": "ICBM"
@@ -1523,7 +1523,7 @@
     "teamName": "Poland",
     "ISO3166Alpha2": "PL",
     "acronym": "PL",
-    "seed": 0,
+    "seed": 4,
     "player1": {
       "id": 18389558,
       "name": "Kyori_"
@@ -1561,7 +1561,7 @@
     "teamName": "Poland B",
     "ISO3166Alpha2": "PL",
     "acronym": "PL B",
-    "seed": 0,
+    "seed": 6,
     "player1": {
       "id": 7472745,
       "name": "kamalite"
@@ -1599,7 +1599,7 @@
     "teamName": "Poland C",
     "ISO3166Alpha2": "PL",
     "acronym": "PL C",
-    "seed": 0,
+    "seed": 16,
     "player1": {
       "id": 11026363,
       "name": "Pablinii"
@@ -1637,7 +1637,7 @@
     "teamName": "Portugal",
     "ISO3166Alpha2": "PT",
     "acronym": "PT",
-    "seed": 0,
+    "seed": 21,
     "player1": {
       "id": 15839660,
       "name": "ReDLinE-"
@@ -1675,7 +1675,7 @@
     "teamName": "Romania",
     "ISO3166Alpha2": "RO",
     "acronym": "RO",
-    "seed": 0,
+    "seed": 10,
     "player1": {
       "id": 27483211,
       "name": "Alamacabra"
@@ -1713,7 +1713,7 @@
     "teamName": "Romania B",
     "ISO3166Alpha2": "RO",
     "acronym": "RO B",
-    "seed": 0,
+    "seed": 29,
     "player1": {
       "id": 19500829,
       "name": "awky"
@@ -1751,7 +1751,7 @@
     "teamName": "Russian Federation",
     "ISO3166Alpha2": "RU",
     "acronym": "RU",
-    "seed": 0,
+    "seed": 1,
     "player1": {
       "id": 24420054,
       "name": "RAGINGDASHIEje"
@@ -1789,7 +1789,7 @@
     "teamName": "Russian Federation B",
     "ISO3166Alpha2": "RU",
     "acronym": "RU B",
-    "seed": 0,
+    "seed": 5,
     "player1": {
       "id": 16937289,
       "name": "andea"
@@ -1827,7 +1827,7 @@
     "teamName": "Russian Federation C",
     "ISO3166Alpha2": "RU",
     "acronym": "RU C",
-    "seed": 0,
+    "seed": 4,
     "player1": {
       "id": 11359985,
       "name": "8mi8"
@@ -1865,7 +1865,7 @@
     "teamName": "Slovakia",
     "ISO3166Alpha2": "SK",
     "acronym": "SK",
-    "seed": 0,
+    "seed": 19,
     "player1": {
       "id": 18577066,
       "name": "amynyan"
@@ -1903,7 +1903,7 @@
     "teamName": "Spain",
     "ISO3166Alpha2": "ES",
     "acronym": "ES",
-    "seed": 0,
+    "seed": 12,
     "player1": {
       "id": 15254495,
       "name": "Fieera"
@@ -1941,7 +1941,7 @@
     "teamName": "Spain B",
     "ISO3166Alpha2": "ES",
     "acronym": "ES B",
-    "seed": 0,
+    "seed": 12,
     "player1": {
       "id": 12781215,
       "name": "laGmaN"
@@ -1979,7 +1979,7 @@
     "teamName": "Sweden",
     "ISO3166Alpha2": "SE",
     "acronym": "SE",
-    "seed": 0,
+    "seed": 9,
     "player1": {
       "id": 14490034,
       "name": "FaZe_Terry"
@@ -2017,7 +2017,7 @@
     "teamName": "Sweden B",
     "ISO3166Alpha2": "SE",
     "acronym": "SE B",
-    "seed": 0,
+    "seed": 23,
     "player1": {
       "id": 11570788,
       "name": "Trixter"
@@ -2055,7 +2055,7 @@
     "teamName": "Switzerland",
     "ISO3166Alpha2": "CH",
     "acronym": "CH",
-    "seed": 0,
+    "seed": 20,
     "player1": {
       "id": 19680480,
       "name": "xeladir"
@@ -2093,7 +2093,7 @@
     "teamName": "Türkiye",
     "ISO3166Alpha2": "TR",
     "acronym": "TR",
-    "seed": 0,
+    "seed": 11,
     "player1": {
       "id": 10987034,
       "name": "Drestau"
@@ -2131,7 +2131,7 @@
     "teamName": "Türkiye B",
     "ISO3166Alpha2": "TR",
     "acronym": "TR B",
-    "seed": 0,
+    "seed": 11,
     "player1": {
       "id": 24421391,
       "name": "tadashiosu"
@@ -2169,7 +2169,7 @@
     "teamName": "Ukraine",
     "ISO3166Alpha2": "UA",
     "acronym": "UA",
-    "seed": 0,
+    "seed": 13,
     "player1": {
       "id": 15793734,
       "name": "APTEM"
@@ -2207,7 +2207,7 @@
     "teamName": "Ukraine B",
     "ISO3166Alpha2": "UA",
     "acronym": "UA B",
-    "seed": 0,
+    "seed": 22,
     "player1": {
       "id": 16881410,
       "name": "Alyaho"
@@ -2245,7 +2245,7 @@
     "teamName": "Ukraine C",
     "ISO3166Alpha2": "UA",
     "acronym": "UA C",
-    "seed": 0,
+    "seed": 25,
     "player1": {
       "id": 11355908,
       "name": "misericorde"
@@ -2283,7 +2283,7 @@
     "teamName": "United Kingdom",
     "ISO3166Alpha2": "GB",
     "acronym": "GB",
-    "seed": 0,
+    "seed": 3,
     "player1": {
       "id": 11064202,
       "name": "Umaroth"
@@ -2321,7 +2321,7 @@
     "teamName": "United Kingdom B",
     "ISO3166Alpha2": "GB",
     "acronym": "GB B",
-    "seed": 0,
+    "seed": 2,
     "player1": {
       "id": 28560227,
       "name": "notverypog"
@@ -2359,7 +2359,7 @@
     "teamName": "United Kingdom C",
     "ISO3166Alpha2": "GB",
     "acronym": "GB C",
-    "seed": 0,
+    "seed": 9,
     "player1": {
       "id": 16557587,
       "name": "Annaki"
