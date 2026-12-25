@@ -45,7 +45,7 @@ function createCell(row, value) {
 }
 
 // Create Team Cell
-function createTeamCell(row, team) {
+function createTeamCell(row, team, showSuffixPlaceholder) {
   const $cell = $("<td>")
   const label = String(displayValue(team.teamName))
 
@@ -59,7 +59,14 @@ function createTeamCell(row, team) {
     })
     $flag.on("error", () => $cell.text(label))
     $teamLabel.append($flag)
-    if (team.suffix) $teamLabel.append($("<span>", { class: "standings-team-suffix", text: team.suffix }))
+    if (team.suffix) {
+      $teamLabel.append($("<span>", { class: "standings-team-suffix", text: team.suffix }))
+    } else if (showSuffixPlaceholder) {
+      $teamLabel.append($("<span>", {
+        class: "standings-team-suffix standings-team-suffix-placeholder",
+        text: "B",
+      }))
+    }
     $cell.append($teamLabel)
   } else {
     $cell.text(label)
@@ -73,9 +80,10 @@ function createTeamCell(row, team) {
  * Builds the standings table for one group.
  * @param {string} group
  * @param {Object[]} teams
+ * @param {boolean} showSuffixPlaceholder
  * @returns {jQuery} Standings table
  */
-function createTable(group, teams) {
+function createTable(group, teams, showSuffixPlaceholder) {
   const $table = $("<table>")
     .addClass("standings-table")
     .attr("aria-label", `Group ${group} standings`)
@@ -101,7 +109,7 @@ function createTable(group, teams) {
     }
 
     createCell($row, team.rank ?? index + 1)
-    createTeamCell($row, team)
+    createTeamCell($row, team, showSuffixPlaceholder)
     createCell($row, getWinsLosses(team))
     createCell($row, team.pointDifference ?? team.pd)
     createCell($row, `#${team.seed}`)
@@ -115,11 +123,12 @@ function createTable(group, teams) {
 /**
  * Replaces the standings container with tables for all configured groups.
  * @param {Object<string, Object[]>} standingsByGroup
+ * @param {boolean} showSuffixPlaceholder
  */
-function renderStandings(standingsByGroup) {
+function renderStandings(standingsByGroup, showSuffixPlaceholder) {
   $standingsContainer.empty()
   GROUPS.forEach(group => {
-    $standingsContainer.append(createTable(group, standingsByGroup[group]))
+    $standingsContainer.append(createTable(group, standingsByGroup[group], showSuffixPlaceholder))
   })
 }
 
@@ -198,7 +207,7 @@ async function loadSelectedLeague() {
     const standings = await loadGroupStandings(league)
     if (requestId !== standingsRequestId) return null
 
-    renderStandings(standings)
+    renderStandings(standings, league !== "major")
     return true
   } catch (error) {
     if (requestId !== standingsRequestId) return null

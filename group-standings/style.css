@@ -77,6 +77,10 @@ body {
   font-weight: bold;
 }
 
+.standings-team-suffix-placeholder {
+  visibility: hidden;
+}
+
 .standings-table tbody tr:nth-child(odd) {
   background-color: var(--dark-claret);
 }
@@ -185,7 +189,7 @@ body {
 /* Sponsors */
 .sponsors {
   position: absolute;
-  bottom: 95px;
+  bottom: 85px;
   right: 50%;
   transform: translateX(50%);
   width: 273px;

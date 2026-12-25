@@ -74,16 +74,20 @@ let currentMappoolBeatmap
 let updateStats = false
 let currentTime = 0
 
+function formatOneDecimal(value) {
+    return value.toFixed(1).replace(/\.0$/, "")
+}
+
 /**
  * Writes beatmap stats to the stats panel
  * @param {{cs: number, ar: number, hp: number, od: number, sr: number, bpm: number, len: number}} stats
  * `len` is the map length in seconds
  */
 function renderStats(stats) {
-    $nowPlayingStatsTextCs.text(stats.cs.toFixed(1))
-    $nowPlayingStatsTextAr.text(stats.ar.toFixed(1))
-    $nowPlayingStatsTextHp.text(stats.hp.toFixed(1))
-    $nowPlayingStatsTextOd.text(stats.od.toFixed(1))
+    $nowPlayingStatsTextCs.text(formatOneDecimal(stats.cs))
+    $nowPlayingStatsTextAr.text(formatOneDecimal(stats.ar))
+    $nowPlayingStatsTextHp.text(formatOneDecimal(stats.hp))
+    $nowPlayingStatsTextOd.text(formatOneDecimal(stats.od))
     $nowPlayingStatsLineSr.text(stats.sr.toFixed(2))
     $nowPlayingStatsLineBpm.text(stats.bpm.toFixed(0))
     $nowPlayingStatsLineLen.text(setLengthDisplay(stats.len))
